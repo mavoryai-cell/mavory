@@ -20,7 +20,7 @@ url: "https://drive.google.com/file/d/1cExhMCAq7Rw4MgiqpzTBDX1u4vLA1tet/view", m
 url: "https://drive.google.com/file/d/1hbVTJecAxS3StiFpqHlxFOoiKjWfy8Kn/view", manual: "https://www.youtube.com/watch?v=q_pI_QFB3Mo" }
 ],
 flow: {
-full: { version: "v2.6", url: "https://flow.google.com/shared/tool/ead5bee7-dc28-4c3c-9f40-71a208bcd71a" },
+full: { version: "v2.7", url: "https://flow.google.com/shared/tool/4166ebea-9868-41c9-8b0e-817c5f223ed5" },
 trial: { version: "รุ่น t7.4", url: "https://flow.google.com/shared/tool/da5cd391-150d-4e91-a009-2a660d572380" }
 },
 manuals: [
