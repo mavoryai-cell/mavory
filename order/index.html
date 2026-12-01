@@ -87,7 +87,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
 .chk{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.chk:last-child{border-bottom:0}
 .chk small{display:block;color:var(--muted);font-size:12.5px}
 .btn.off .spin{display:none!important}
-.oid{font-family:var(--mono);color:var(--fg)}
+.oid{font-family:var(--mono);color:var(--fg)}.code{text-align:center;border:1px dashed var(--teal);border-radius:13px;padding:12px;margin:10px 0;color:var(--muted);font-size:13px}.code b{display:block;font:500 22px var(--mono);color:var(--teal);letter-spacing:.06em;margin-top:4px;user-select:all}.info{font-size:14px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -106,7 +106,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
     <div class="field"><label for="email">อีเมล (สำหรับรับรหัส/ยืนยันการซื้อ)</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
     <div class="field"><label for="email2">ยืนยันอีเมลอีกครั้ง</label><input id="email2" type="email" autocomplete="off"></div>
     <div class="field acc" id="accBox" hidden><label for="acc">ชื่อผู้ใช้ บัญชี MAVORY</label><input id="acc" autocomplete="username" placeholder="ชื่อผู้ใช้ที่ใช้เข้าสู่ระบบในแอป">
-      <div class="hint">สิทธิ์จะเปิดให้บัญชีนี้ · ยังไม่มีบัญชี? <a href="../signup/index.htm" target="_blank" rel="noopener">สร้างบัญชี MAVORY</a></div></div>
+      <div class="hint">สิทธิ์จะเปิดให้บัญชีนี้ · <b>ยังไม่มีบัญชี?</b> <a href="../signup/index.htm" id="goSignup">สมัครบัญชี MAVORY แล้วกลับมาชำระเงินต่ออัตโนมัติ →</a></div></div>
 
     <div class="sec">3 · โอนเงิน</div>
     <div class="pay"><div class="amt" id="amt">– <small>บาท</small></div><div id="qr"></div><div class="to" id="payTo"></div></div>
@@ -138,7 +138,7 @@ var PKGS = [
   { id:'FLOW',     name:'🎥 MAVORY Flow ตัวเต็ม', sub:'ได้รหัสปลดล็อกทางอีเมล', price:349, acc:false },
   { id:'ALL',      name:'💎 แพ็กรวม',  sub:'COMPLETE + MAVORY Flow',          price:699, acc:true, best:true }
 ];
-if (/[?&]test=1/.test(location.search)) PKGS.push({ id:'TEST', name:'🧪 ทดสอบระบบ', sub:'ไม่ได้รับสิทธิ์ใด ๆ', price:1, acc:false });
+if (/[?&]test=1/.test(location.search)) PKGS.push({ id:'TEST', name:'🧪 ทดสอบระบบ', sub:'ตรวจสลิปอย่างเดียว ไม่ได้รับสิทธิ์', price:1, acc:false }, { id:'TEST_TRIAL7', name:'🧪 ทดสอบ: ทดลอง 7 วัน', sub:'เปิดสิทธิ์จริง 7 วันให้บัญชีที่ใส่', price:1, acc:true }, { id:'TEST_ALL', name:'🧪 ทดสอบ: แพ็กรวม', sub:'สิทธิ์ถาวรจริง + รหัส Flow จริง 1 รหัส', price:1, acc:true });
 
 var $ = function (id) { return document.getElementById(id); };
 var sel = null, slip = '';
@@ -191,6 +191,11 @@ function shrink(u, cb) {
   im.src = u;
 }
 
+/* ---- จำข้อมูลระหว่างไปสมัครบัญชี (เก็บในเบราว์เซอร์นี้เท่านั้น) ---- */
+function pick(id) { var el = document.querySelector('.pk input[value="' + id + '"]'); if (el) { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); } }
+try { var sv = JSON.parse(sessionStorage.getItem('mvOrder') || 'null'); if (sv) { if (sv.pkg) pick(sv.pkg); if (sv.email) { $('email').value = sv.email; $('email2').value = sv.email; } if (sv.account) { $('acc').value = sv.account; sessionStorage.removeItem('mvOrder'); } } } catch (e) {}
+$('goSignup').onclick = function (ev) { ev.preventDefault(); try { sessionStorage.setItem('mvOrder', JSON.stringify({ pkg: sel ? sel.id : '', email: $('email').value.trim(), test: /[?&]test=1/.test(location.search) })); } catch (e) {} location.href = '../signup/index.htm'; };
+
 /* ---- ส่งออเดอร์ ---- */
 function err(m) { $('err').textContent = m; $('err').hidden = !m; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
@@ -211,8 +216,8 @@ $('go').onclick = async function () {
   } catch (e) { r = { ok:false, error:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง' }; }
   $('go').disabled = false; $('goTxt').textContent = 'ยืนยันการสั่งซื้อ';
   var h = '<div class="card"><div class="verdict ' + (r.ok ? 'ok">✅ ชำระเงินสำเร็จ' : 'bad">❌ ตรวจสลิปไม่ผ่าน') + '</div>';
-  if (r.ok) h += '<p>เลขออเดอร์ <b class="oid">' + esc(r.orderId) + '</b><br>' + esc(r.pkgName) + ' · ' + esc(r.price) + ' บาท<br>' +
-    (sel.id === 'TEST' ? 'นี่คือการทดสอบระบบ ไม่มีการเปิดสิทธิ์' : 'ระบบส่งอีเมลยืนยันไปที่ ' + esc(email) + ' แล้ว ทีมงานจะเปิดสิทธิ์ให้และแจ้งกลับทางอีเมล') + '</p>';
+  if (r.ok) { h += '<p>เลขออเดอร์ <b class="oid">' + esc(r.orderId) + '</b><br>' + esc(r.pkgName) + ' · ' + esc(r.price) + ' บาท</p>'; if (r.info) { if (r.info.flowCode) h += '<div class="code">รหัสปลดล็อก MAVORY Flow<b>' + esc(r.info.flowCode) + '</b></div>'; h += '<p class="info">' + esc(r.info.text).replace(/\n/g, '<br>') + '</p><p class="small">ส่งรายละเอียดไปที่ ' + esc(email) + ' แล้ว</p>'; } else if (sel.id === 'TEST') h += '<p>นี่คือการทดสอบระบบ ไม่มีการเปิดสิทธิ์</p>'; else h += '<p>ได้รับการชำระเงินแล้ว ทีมงานจะเปิดสิทธิ์ให้และแจ้งกลับทางอีเมล ' + esc(email) + '</p>'; }
+  /* (ย้ายข้อความผลลัพธ์ไปบรรทัดบน) */
   else if (r.error) h += '<p>' + esc(r.error) + '</p>';
   if (r.checks) h += r.checks.map(function (c) { return '<div class="chk"><span>' + (c.pass ? '✅' : '❌') + '</span><span>' + esc(c.name) + '<small>' + esc(c.detail) + '</small></span></div>'; }).join('');
   if (!r.ok) h += '<p class="small">ถ้าโอนแล้วจริงแต่ตรวจไม่ผ่าน ทัก <a href="https://m.me/MavoryAi" target="_blank" rel="noopener">Messenger</a> พร้อมสลิป</p>';
