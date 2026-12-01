@@ -1,315 +1,36 @@
-<!doctype html>
-<html lang="th">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#031015">
-<title>ดาวน์โหลด MAVORY เวอร์ชันล่าสุด</title>
-<link rel="canonical" href="https://mavoryai-cell.github.io/mavory/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#020b10;--surface:#07151d;--surface2:#0b1d26;--fg:#e9f4f7;--muted:#8fa8b3;--line:#183541;--teal:#09e0d0;--blue:#24a9f3;--font-display:"Prompt","IBM Plex Sans Thai",system-ui,sans-serif;--font-body:"IBM Plex Sans Thai",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace}
-*{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% 25%,rgba(0,195,172,.14),transparent 30%),radial-gradient(ellipse at 94% 35%,rgba(0,120,190,.11),transparent 27%),linear-gradient(115deg,#020a0d 0%,#031118 48%,#02090e 100%);color:var(--fg);font:14px/1.5 var(--font-body);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(circle at 8% 14%,#0ce0d4 0 1px,transparent 1.8px),radial-gradient(circle at 27% 23%,#4b9bd9 0 1px,transparent 1.8px),radial-gradient(circle at 77% 8%,#08d9d1 0 1px,transparent 1.8px),radial-gradient(circle at 90% 76%,#6854db 0 1px,transparent 1.8px);background-size:260px 230px,330px 270px,360px 300px,300px 260px}
-.page{width:min(1032px,calc(100% - 32px));margin:0 auto;padding:10px 0 24px;position:relative}
-/* HERO: same three-part composition as the supplied screenshot */
-.hero{height:365px;position:relative;display:grid;grid-template-columns:29% 37% 32%;gap:1%;align-items:start;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0 -8vw;z-index:-2;background:radial-gradient(ellipse at 52% 46%,rgba(17,106,142,.26),transparent 44%),radial-gradient(ellipse at 98% 56%,rgba(0,201,225,.2),transparent 28%),radial-gradient(ellipse at 3% 72%,rgba(0,211,186,.13),transparent 30%)}
-.hero-copy{position:relative;z-index:3;padding:30px 0 0 30px;max-width:330px}
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}
-.wordmark{font:700 15px var(--font-display);letter-spacing:.22em;color:#eaf7f8}
-.wordmark span{color:var(--teal)}
-.version{font:500 11px var(--mono);color:var(--teal);border:1px solid rgba(9,224,208,.62);border-radius:20px;padding:3px 9px;background:rgba(0,35,41,.55)}
-h1{font:700 clamp(27px,3.2vw,39px)/1.18 var(--font-display);letter-spacing:-.02em;margin:0 0 13px;color:#f1f7fa}
-h1 .gradient{display:block;background:linear-gradient(90deg,#04e5d1 5%,#3fa9f4 55%,#9b56ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:13px;line-height:1.62;color:#a0b8c2;margin:0;max-width:340px}
-.ready{display:flex;align-items:center;gap:9px;margin-top:17px;color:#a5bcc6;font:500 12px var(--mono),var(--font-body)}
-.ready-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px rgba(9,224,208,.8)}
-.hero-art{position:relative;z-index:1;height:355px;margin-left:-14px;overflow:visible;align-self:start;pointer-events:none}
-.hero-art > img:not(.filmstrip){width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:saturate(1.05) contrast(1.02);mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)}
-.hero-art:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#020b10 0%,transparent 16%,transparent 83%,#020b10 100%),linear-gradient(0deg,#020b10 0%,transparent 30%)}
-.hero-art > img.filmstrip{position:absolute;z-index:2;left:-6%;bottom:-3px;width:112%;height:100px;max-width:none;object-fit:cover;object-position:center;opacity:.78;filter:drop-shadow(0 0 8px rgba(0,215,224,.55));clip-path:polygon(0 13%,100% 0,100% 90%,0 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 88%,transparent 100%)}
-.storyboard{position:relative;z-index:4;margin-top:6px;width:100%;padding:13px 13px 12px;border:1px solid rgba(29,199,227,.65);border-radius:17px;background:linear-gradient(145deg,rgba(6,22,30,.97),rgba(5,18,27,.94));box-shadow:0 0 0 1px rgba(0,168,209,.08),0 0 26px rgba(0,180,215,.13),inset 0 0 24px rgba(5,83,111,.08)}
-.sb-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px;color:#a8c1d1;font:500 10px var(--mono);letter-spacing:.08em}
-.rec{color:#ff6681;font:500 11px var(--mono);letter-spacing:.06em;display:flex;align-items:center;gap:6px}
-.rec i{width:7px;height:7px;border-radius:50%;background:#ff4c69;box-shadow:0 0 10px #ff3c65;display:inline-block}
-.sb-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.sb-card{aspect-ratio:1.22;height:auto;min-width:0;border-radius:11px;overflow:hidden;position:relative;background:#071820;box-shadow:0 0 0 1px rgba(70,143,165,.16)}
-.sb-card img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
-.sb-progress{height:5px;border-radius:5px;background:#152d3d;margin:11px 2px 0;overflow:hidden}
-.sb-progress span{display:block;width:62%;height:100%;background:linear-gradient(90deg,#03e2d1,#218cec);border-radius:5px}
-/* DOWNLOAD AND TUTORIALS */
-.lower{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(300px,1fr);gap:28px;align-items:start;margin-top:3px}
-.eyebrow{font:600 10px var(--mono);letter-spacing:.13em;color:var(--teal);margin-bottom:3px}
-.section-title{font:600 20px/1.25 var(--font-display);margin:0;color:#edf7fa}
-.section-sub{font-size:11px;color:#8ca6b1;margin:4px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{min-width:0;min-height:132px;padding:11px 13px 10px;border-radius:16px;border:1px solid #183541;background:linear-gradient(145deg,rgba(9,26,35,.94),rgba(6,19,27,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.018);display:flex;flex-direction:column;gap:8px}
-.card.you{border-color:#04d8cf;box-shadow:0 0 0 1px rgba(0,224,212,.1),0 0 15px rgba(0,224,212,.13),inset 0 0 18px rgba(0,174,177,.05)}
-.card-top{display:flex;align-items:center;gap:10px;min-height:42px}
-.ico{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid rgba(0,225,216,.65);background:radial-gradient(circle,rgba(0,219,210,.16),rgba(0,65,75,.12));color:var(--teal);display:grid;place-items:center;box-shadow:0 0 13px rgba(0,216,206,.12)}
-.ico svg{width:21px;height:21px}
-.card h2{font:600 15px/1.2 var(--font-display);margin:0;color:#eaf4f7}
-.kind{margin:2px 0 0;color:#8fa9b5;font-size:10px}
-.tag{margin-left:auto;flex:none;font-size:9px;padding:2px 7px;border-radius:20px;background:#03d5c9;color:#002e33;white-space:nowrap;font-weight:600}
-.desc{margin:0;font-size:10px;line-height:1.45;color:#d2e0e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.v{display:inline-block;margin-left:6px;vertical-align:middle;font:600 10px var(--mono);padding:2px 7px;border:1px solid rgba(9,224,208,.55);border-radius:14px;background:#103a46;color:#57eee2;white-space:nowrap}
-.actions{display:flex;flex-direction:column;gap:5px;margin-top:auto}
-.btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:27px;padding:4px 9px;border-radius:10px;font:600 11px var(--font-body);text-decoration:none;text-align:center;border:1px solid transparent;transition:filter .16s,transform .16s,box-shadow .16s}
-.btn:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 0 14px rgba(0,218,211,.14)}
-.btn svg{width:14px;height:14px;flex:none}
-.btn.primary{background:linear-gradient(100deg,#00e1d0,#14b8dc);color:#03252a}
-.btn.ghost{background:rgba(2,18,24,.45);color:#d6e8ec;border-color:#145260;font-weight:500}
-.btn.off{background:#182a30;color:#e1bd76;cursor:default}
-.btn.ghost.off{border-style:dashed;color:#819aa3}
-.btn:focus-visible,a.man:focus-visible{outline:2px solid #18e7dc;outline-offset:2px}
-.manual-head{margin:0 0 12px}
-.manuals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid #183541;border-radius:15px;background:linear-gradient(145deg,rgba(8,25,34,.94),rgba(5,18,26,.96));overflow:hidden}
-.manuals li+li{border-top:1px solid #193a47}
-.man{display:flex;align-items:center;gap:11px;padding:11px 12px;text-decoration:none;color:var(--fg);min-width:0;min-height:53px}
-a.man:hover{background:rgba(0,208,205,.055)}
-.play{width:31px;height:31px;flex:none;border:1px solid rgba(0,215,211,.55);border-radius:50%;display:grid;place-items:center;color:var(--teal);font-size:12px;text-shadow:0 0 12px var(--teal)}
-.man .t{flex:1;min-width:0}.man .t b{display:block;font-size:11px;line-height:1.35;font-weight:600;color:#e8f2f5}.man .t span{display:block;color:#8fa8b3;font-size:9px;line-height:1.35;margin-top:2px}
-.man .go{flex:none;color:var(--teal);font-size:10px;font-weight:600;white-space:nowrap}
-.foot{color:#91a9b2;font-size:10px;border-top:1px solid #183541;padding-top:11px;margin:21px 0 0}
-.foot:before{content:"* ";color:#8fa8b3}
-@media(max-width:900px){.page{width:min(760px,calc(100% - 28px))}.hero{overflow:hidden;height:auto;min-height:340px;grid-template-columns:1fr 1fr;gap:12px}.hero-copy{padding:22px 0 0 10px;grid-column:1;grid-row:1}.hero-art{position:absolute;left:28%;right:30%;width:42%;height:310px;top:0;opacity:.78}.storyboard{grid-column:2;grid-row:1;max-width:330px;justify-self:end}.hero-art > img.filmstrip{left:20%;width:90%}.lower{grid-template-columns:1fr;gap:22px}}
-@media(max-width:600px){.page{width:calc(100% - 24px);padding-top:8px}.hero{display:flex;flex-direction:column;gap:12px;padding-bottom:14px;overflow:hidden}.hero-copy{padding:14px 4px 0;max-width:none}.brand{margin-bottom:13px}h1{font-size:31px;max-width:310px}.lead{max-width:370px}.hero-art{position:absolute;top:35px;right:-28px;left:auto;width:66%;height:260px;opacity:.35;z-index:0}.ready{margin-top:12px}.storyboard{width:100%;max-width:none;margin:0 auto 3px;padding:12px}.sb-card{height:auto;aspect-ratio:1.22}.lower{margin-top:0;gap:20px}.grid{gap:8px}.card{padding:10px;min-height:138px}.card h2{font-size:13px}.desc{white-space:normal;min-height:28px}.section-title{font-size:19px}.man{padding:10px}}
-@media(max-width:380px){.grid{grid-template-columns:1fr}.card{min-height:126px}.sb-card{height:auto;aspect-ratio:1.22}}
-
-/* PRODUCT PROGRAM PANELS — added without altering the existing download/tutorial UI */
-.product-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 26px;align-items:stretch}
-.product-card{--pc-accent:#21d9d5;--pc-accent2:#8a63f6;position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:480px;padding:26px 25px 22px;border-radius:22px;border:1px solid rgba(54,185,211,.46);background:radial-gradient(ellipse at 0% 0%,rgba(32,202,216,.09),transparent 43%),linear-gradient(145deg,rgba(13,20,41,.98),rgba(5,14,28,.99) 72%);box-shadow:0 14px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045);display:flex;flex-direction:column;gap:0}
-.product-card:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--pc-accent),var(--pc-accent2),#ed72d4);opacity:.95}
-.product-card:after{content:"";position:absolute;z-index:-1;width:240px;height:240px;right:-115px;top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(42,174,222,.14),transparent 70%);pointer-events:none}
-.product-card.flow{--pc-accent:#6596ff;--pc-accent2:#6476dc;border-color:rgba(93,130,229,.48);background:radial-gradient(ellipse at 100% 0%,rgba(86,116,225,.12),transparent 45%),linear-gradient(145deg,rgba(14,21,48,.98),rgba(5,14,29,.99) 75%)}
-.product-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:27px;min-height:28px}
-.product-brand{font:700 19px/1.2 var(--font-display);letter-spacing:-.025em;color:#edf5ff}
-.product-brand span{background:linear-gradient(90deg,var(--pc-accent),var(--pc-accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.product-pill{flex:none;border:1px solid color-mix(in srgb,var(--pc-accent) 60%,transparent);border-radius:30px;padding:5px 11px;color:var(--pc-accent);font:500 9px var(--mono);letter-spacing:.015em;white-space:nowrap;background:rgba(5,17,34,.46)}
-.product-card h2{font:600 clamp(21px,2.3vw,27px)/1.32 var(--font-display);letter-spacing:-.025em;color:#ecf3ff;margin:0 0 12px;text-wrap:balance}
-.product-card h2 span{background:linear-gradient(90deg,var(--pc-accent),var(--pc-accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.product-desc{font-size:12px;line-height:1.75;color:#9aabba;margin:0 0 20px;min-height:43px}
-.product-features{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:10px;color:#c7d2e0;font-size:12px}
-.product-features li{display:flex;align-items:flex-start;gap:10px;line-height:1.55}
-.product-features li:before{content:"✓";flex:none;color:var(--pc-accent);font:700 17px/1 var(--font-body);text-shadow:0 0 12px color-mix(in srgb,var(--pc-accent) 60%,transparent);margin-top:1px}
-.product-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:auto;margin-bottom:17px}
-.product-price{min-width:0;min-height:100px;border:1px solid color-mix(in srgb,var(--pc-accent) 52%,#24344a);border-radius:14px;padding:12px 11px 10px;background:linear-gradient(145deg,rgba(5,28,37,.78),rgba(8,20,36,.86));display:flex;flex-direction:column;justify-content:center;gap:3px}
-.product-price:nth-child(2){border-color:rgba(91,145,236,.52);background:linear-gradient(145deg,rgba(9,28,51,.88),rgba(9,20,40,.9))}
-.product-price:nth-child(3){border-color:rgba(208,159,72,.58);background:linear-gradient(145deg,rgba(40,31,20,.62),rgba(20,20,29,.9))}
-.product-price label{font-size:10px;color:#91a7b6;line-height:1.35}
-.product-price strong{font:700 clamp(18px,2vw,23px)/1.3 var(--font-display);color:var(--pc-accent);white-space:nowrap}
-.product-price:nth-child(2) strong{color:#8db8ff}.product-price:nth-child(3) strong{color:#ffd36b}
-.product-price small{font-size:9px;color:#9aaaba;line-height:1.3}
-.product-price.best{position:relative;box-shadow:0 0 0 1px rgba(255,211,107,.35),0 0 18px rgba(255,190,80,.12)}
-.product-price.best::after{content:"คุ้มสุด";position:absolute;top:-8px;right:8px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;background:#ffd36b;color:#3a2600}
-.trial-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:-6px 0 12px}
-.trial-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;border:1px solid rgba(9,224,208,.35);background:rgba(5,28,37,.6);font-size:11px;color:#cfe0e6}
-.trial-chip b{font:700 15px var(--font-display);color:var(--pc-accent);white-space:nowrap}
-.product-price.single{min-height:136px;grid-template-columns:1fr;align-items:start;padding:18px 17px;margin-top:auto;margin-bottom:17px;border-color:rgba(111,130,238,.65);background:linear-gradient(125deg,rgba(15,27,62,.88),rgba(12,23,48,.94))}
-.product-price.single label{font-size:12px}
-.product-price.single strong{font-size:34px;line-height:1.1;color:#a7c6ff}
-.product-price.single small{font-size:12px;line-height:1.6}
-.product-cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:53px;padding:12px 16px;border-radius:13px;background:linear-gradient(100deg,#24ddcd 0%,#459ff2 53%,#a16cf2 100%);color:#051626;text-decoration:none;text-align:center;font:700 13px var(--font-display);box-shadow:0 9px 22px rgba(28,174,226,.18);transition:filter .18s,transform .18s,box-shadow .18s}
-.product-cta:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 12px 26px rgba(28,174,226,.25)}
-.product-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.product-note{margin:13px 0 0;color:#7f94a7;font-size:9px;line-height:1.65}
-@media(max-width:760px){.product-showcase{grid-template-columns:1fr;gap:14px;margin:14px 0 22px}.product-card{min-height:0;padding:22px 20px 19px}.product-topline{margin-bottom:20px}.product-desc{min-height:0}}
-@media(max-width:420px){.product-card{padding:19px 15px 16px;border-radius:18px}.product-brand{font-size:16px}.product-pill{font-size:8px;padding:4px 8px}.product-prices{gap:6px}.product-price{padding:9px 7px;min-height:91px}.product-price label{font-size:9px}.product-price strong{font-size:17px}.product-price.single{padding:15px}.product-price.single strong{font-size:31px}}
-
-.lower{grid-template-columns:1fr;margin-top:6px}
-.dl-box{margin-top:auto;margin-bottom:4px}
-.dl-title{font:600 17px/1.25 var(--font-display);margin:0;color:#edf7fa}
-.dl-sub{font-size:10px;color:#8ca6b1;margin:4px 0 12px;line-height:1.5}
-.product-card .dl-box .card h2{font:600 15px/1.2 var(--font-display);margin:0;letter-spacing:0;color:#eaf4f7}
-.dl-box .card{background:linear-gradient(145deg,rgba(9,26,35,.94),rgba(6,19,27,.94))}
-.product-cta.ghost{margin-top:9px;min-height:46px;background:rgba(5,17,34,.5);color:#d6e8ff;border:1px solid rgba(101,150,255,.5);box-shadow:none}
-.product-cta.ghost:hover{box-shadow:0 0 14px rgba(101,150,255,.2)}
-.product-cta.meta-guide{border-color:rgba(33,217,213,.5);color:#d4fbf8;margin-top:2px;margin-bottom:2px}
-.cap-box{margin:0 0 20px}
-.cap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.cap{border:1px solid rgba(54,185,211,.28);border-radius:12px;padding:10px 12px;background:rgba(5,22,32,.55);display:flex;flex-direction:column;gap:3px}
-.cap b{font:600 12px/1.35 var(--font-display);color:#e8f6fb}
-.cap span{font-size:10.5px;line-height:1.6;color:#9db3c0}
-@media(max-width:520px){.cap-grid{grid-template-columns:1fr}}
-.product-promo{margin:-6px 0 17px;padding:9px 12px;border-radius:11px;border:1px dashed rgba(255,211,107,.55);background:rgba(255,211,107,.07);color:#e9dcb8;font-size:11px;line-height:1.6}
-.product-promo b{color:#ffd36b}
-.flow-cap .eyebrow{color:#7aa6ff}
-.flow-cap .cap{border-color:rgba(93,130,229,.35)}
-.vchip{display:inline-block;margin:0 2px;padding:1px 8px;border-radius:14px;background:rgba(5,22,38,.55);font:600 10px var(--mono);letter-spacing:.02em}
-.product-cta:not(.ghost) .vchip{color:#051626;background:rgba(255,255,255,.38)}
-.product-cta.ghost .vchip{color:#9ec0ff;border:1px solid rgba(101,150,255,.45)}
-.flow-box{border:1px solid rgba(93,130,229,.5);border-radius:16px;padding:15px 16px 14px;background:linear-gradient(125deg,rgba(15,27,62,.88),rgba(12,23,48,.94));margin-bottom:12px}
-.flow-box.trial{margin-top:auto;border-color:rgba(33,217,213,.55);background:linear-gradient(125deg,rgba(6,34,44,.85),rgba(10,24,44,.94))}
-.fb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.fb-tag{font:600 12px var(--font-display);color:#cfe0ff}
-.flow-box.trial .fb-tag{color:#8ef3ee}
-.fb-ver{font:600 10px var(--mono);padding:2px 9px;border-radius:14px;border:1px solid rgba(101,150,255,.5);color:#9ec0ff}
-.flow-box.trial .fb-ver{border-color:rgba(33,217,213,.55);color:#7eeee8}
-.fb-price{font:700 32px/1.15 var(--font-display);color:#a7c6ff}
-.fb-price.free{color:#2fe8de}
-.fb-price small{font:400 11px var(--font-body);color:#9db3c8;margin-left:4px}
-.fb-desc{margin:5px 0 12px;font-size:11px;line-height:1.6;color:#9db3c8}
-.fb-cta{min-height:46px}
-.fb-guide{margin-top:9px}
-.req{display:flex;flex-direction:column;gap:3px;margin:0 0 14px;padding:10px 13px;border-radius:12px;border:1px solid rgba(255,196,87,.5);background:rgba(255,196,87,.07);font-size:11.5px;line-height:1.6;color:#e8dcc0}
-.req>b:first-child{font:600 12px var(--font-display);color:#ffd36b}
-.req span b{color:#ffe29a}
-.flow-req{margin-top:0}
-.product-card.flow .product-features{flex:1;justify-content:space-evenly;margin-bottom:14px}
-.flow-box.trial{margin-top:0}
-.contact{margin-top:4px}
-.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.contact-btn{display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:16px;text-decoration:none;color:#eaf4f7;border:1px solid #1d4350;background:linear-gradient(145deg,rgba(9,26,35,.94),rgba(6,19,27,.94));transition:transform .16s,box-shadow .16s,filter .16s}
-.contact-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.contact-btn:focus-visible{outline:2px solid #18e7dc;outline-offset:3px}
-.contact-btn svg{width:30px;height:30px;flex:none;padding:8px;box-sizing:content-box;border-radius:50%;color:#fff}
-.contact-btn.fbk svg{background:#1877f2}
-.contact-btn.msg svg{background:linear-gradient(135deg,#0a8bff,#a259ff 55%,#ff5c87)}
-.contact-btn.fbk:hover{box-shadow:0 0 16px rgba(24,119,242,.25)}
-.contact-btn.msg:hover{box-shadow:0 0 16px rgba(162,89,255,.25)}
-.contact-btn span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.contact-btn b{font:600 14px/1.3 var(--font-display)}
-.contact-btn small{font-size:10.5px;color:#8fa9b5;line-height:1.5}
-.contact-btn i{font-style:normal;color:#57eee2;font-size:15px}
-@media(max-width:600px){.contact-grid{grid-template-columns:1fr}}
-.notice{margin:6px 0 16px;border:1px solid rgba(255,196,92,.42);border-radius:14px;background:linear-gradient(145deg,rgba(40,30,12,.42),rgba(12,18,30,.85));color:#e8eef2}
-.notice summary{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;font-size:12px;line-height:1.5}
-.notice summary::-webkit-details-marker{display:none}
-.notice .nt-text{flex:1;min-width:0}.notice .nt-text b{color:#ffd36b}
-.notice .nt-more{flex:none;font-size:11px;color:#ffd36b;border:1px solid rgba(255,211,107,.45);border-radius:20px;padding:3px 10px;white-space:nowrap}
-.notice .nt-more .b,.notice[open] .nt-more .a{display:none}.notice[open] .nt-more .b{display:inline}
-.nt-body{padding:0 14px 14px;font-size:12px;line-height:1.6;color:#cfdce3}
-.nt-lead{margin:0 0 10px}
-.nt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.nt-card{border:1px solid #1f3a48;border-radius:12px;padding:10px 12px;background:rgba(5,20,29,.7)}
-.nt-card h3{margin:0 0 4px;font:600 13px var(--font-display);color:#e9f4f7}
-.nt-card ul{margin:0 0 6px;padding-left:16px}.nt-card li{margin:2px 0}
-.nt-card a{color:#57eee2;font-size:11px;text-decoration:none;margin-right:8px}
-.nt-foot{margin:10px 0 0;color:#d6c6f5}
-@media(max-width:700px){.nt-grid{grid-template-columns:1fr}.notice summary{align-items:flex-start}}
-.signup-box{margin:0 0 14px;padding:16px 16px 14px;border-radius:16px;border:1px solid rgba(9,224,208,.45);background:linear-gradient(145deg,rgba(6,34,44,.75),rgba(10,16,34,.9))}
-.signup-box .dl-sub{margin-bottom:12px}
-.su-btn{display:block;box-sizing:border-box;text-align:center;text-decoration:none;width:100%;padding:12px 14px;border:0;border-radius:12px;cursor:pointer;font:700 14px var(--font-display);color:#04131a;background:linear-gradient(90deg,#14e3d2,#3aa9f5)}
-.su-btn[aria-expanded="true"]{background:rgba(20,227,210,.14);color:#57eee2;border:1px solid rgba(20,227,210,.5)}
-.su-frame-wrap{margin-top:12px}
-.su-frame-wrap iframe{display:block;width:100%;height:760px;border:0;border-radius:14px;background:#02090d}
-.su-open{display:inline-block;margin-top:8px;font-size:11px;color:#57eee2;text-decoration:none}
-.guides{max-width:1180px;margin:8px auto 0;padding:0 16px}
-.guides .g-h{margin:4px 0 4px;font:700 22px var(--font-display);color:#eef6f8}
-.guides .g-sub{margin:0 0 14px;font-size:12px;color:#9aaaba}
-.guide-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.guide-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#e6eef2;border:1px solid #1f3a48;border-radius:14px;padding:8px 8px 12px;background:rgba(5,20,29,.7);transition:border-color .15s,transform .15s}
-.guide-card:hover{border-color:rgba(20,227,210,.7);transform:translateY(-2px)}
-.g-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0a1620}
-.g-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.g-play{position:absolute;inset:auto auto 8px 8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#04131a;background:linear-gradient(90deg,#14e3d2,#3aa9f5)}
-.g-tag{font-size:10px;font-weight:700;color:#57eee2;letter-spacing:.02em}
-.g-title{font-size:12.5px;line-height:1.45}
-@media(max-width:1000px){.guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:620px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-</head>
-<body>
-<div class="page">
-  <header class="hero">
-    <div class="hero-copy">
-      <div class="brand"><a class="wordmark" href="./" style="text-decoration:none" aria-label="MAVORY หน้าแรก">MAV<span>O</span>RY</a><span class="version" id="ver"></span></div>
-      <h1>สร้างละครและ<br>คลิปขายของ<br><span class="gradient">ด้วยพลัง AI</span></h1>
-      <p class="lead">ดาวน์โหลด MAVORY เวอร์ชันล่าสุดสำหรับทำคลิป Affiliate รีวิวสินค้า และคลิปโฆษณา เลือกตัวติดตั้งให้ตรงกับอุปกรณ์ของคุณได้เลย</p>
-      <div class="ready"><span class="ready-dot"></span><span id="ready-text"></span></div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <img src="./assets/hero.jpg" alt="ตัวอย่างตัวละคร AI ในฉากละครย้อนยุค">
-      <img class="filmstrip" src="./assets/filmstrip.jpg" alt="">
-    </div>
-    <section class="storyboard" aria-label="ตัวอย่าง Storyboard">
-      <div class="sb-head"><span>STORYBOARD</span><span class="rec"><i></i> REC</span></div>
-      <div class="sb-grid">
-        <div class="sb-card"><img src="./assets/ch-01.webp" alt="ตัวละครหญิงชุดจีนโบราณ"></div>
-        <div class="sb-card"><img src="./assets/ch-02.webp" alt="นักรบยุคโบราณ"></div>
-        <div class="sb-card"><img src="./assets/ch-03.webp" alt="ตัวละคร AI ไซเบอร์"></div>
-        <div class="sb-card"><img src="./assets/ch-04.webp" alt="พรีเซนเตอร์ขายของ"></div>
-      </div>
-      <div class="sb-progress"><span></span></div>
-    </section>
-  </header>
-
-  <details class="notice" aria-label="อ่านก่อนใช้งาน">
-    <summary><span class="nt-ico">📌</span><span class="nt-text"><b>อ่านก่อนใช้งาน</b> · MAVORY ไม่ได้รวมเครดิต AI ในราคาโปรแกรม ต้องมีแพ็กเกจหรือเครดิตของ Meta AI, Grok หรือ Google Flow เอง</span><span class="nt-more"><span class="a">ดูรายละเอียด</span><span class="b">ซ่อน</span></span></summary>
-    <div class="nt-body">
-      <p class="nt-lead">MAVORY ช่วยวางเรื่อง ทำ Storyboard และจัดการขั้นตอนสร้างวิดีโอ ส่วนการสร้างวิดีโอจริงใช้บริการ AI ที่คุณเลือก ซึ่งต้องสมัครและชำระเงินกับผู้ให้บริการโดยตรง</p>
-      <div class="nt-grid">
-        <div class="nt-card"><h3>🤖 Meta AI</h3><ul><li>AI ของ Meta (Facebook, Instagram) ใช้สร้างภาพและวิดีโอ</li><li>มีโควตาการใช้งาน เพิ่มได้ด้วยแพ็กเกจ Meta One: Core 169 ฿/เดือน · Premium 679 ฿/เดือน</li></ul><a href="https://www.meta.ai" target="_blank" rel="noopener">meta.ai ↗</a> <a href="https://www.meta.com/meta-one-plans/" target="_blank" rel="noopener">Meta One ↗</a></div>
-        <div class="nt-card"><h3>🚀 Grok</h3><ul><li>AI ของ xAI สร้างภาพและวิดีโอผ่าน Grok Imagine</li><li>มีโควตารายสัปดาห์ หมดแล้วต้องรอรีเซ็ต อัปเกรด หรือซื้อเครดิตเพิ่มกับ Grok</li></ul><a href="https://grok.com" target="_blank" rel="noopener">grok.com ↗</a></div>
-        <div class="nt-card"><h3>🎬 Google Flow</h3><ul><li>เครื่องมือสร้างวิดีโอของ Google (โมเดล Veo) ใช้ Google Flow Credits</li><li>บัญชีทั่วไปได้เครดิตทดลองวันละ 50 · แพ็กเกจ Google AI ได้เครดิตเพิ่มรายเดือน</li></ul><a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Google Flow ↗</a></div>
-      </div>
-      <p class="nt-foot">💜 เครดิตที่ใช้และผลลัพธ์ขึ้นอยู่กับแพ็กเกจ เครดิต และข้อจำกัดของบริการ AI ที่เลือกใช้ โปรดเตรียมบัญชีและเครดิตให้พร้อมก่อนใช้งาน</p>
-    </div>
-  </details>
-
-  <section class="product-showcase" aria-label="เลือกโปรแกรม MAVORY">
-    <article class="product-card meta">
-      <div class="product-topline">
-        <div class="product-brand">MAVORY <span>Meta AI &amp; Grok</span></div>
-        <span class="product-pill">AI VIDEO WORKFLOW</span>
-      </div>
-      <h2>วางเรื่องให้พร้อม<br><span>สร้างคลิปด้วย AI</span></h2>
-      <p class="product-desc">สำหรับคนทำ Affiliate ร้านค้าออนไลน์ และครีเอเตอร์ที่ต้องการสร้างคลิปสินค้า รีวิว ป้ายยา หรือเล่าเรื่องเป็นซีรีส์</p>
-      <ul class="product-features">
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d19"><title>MAVORY — ดาวน์โหลดและสร้างสรรค์ด้วย AI</title><link rel="canonical" href="https://mavoryai-cell.github.io/mavory/"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap"><style>
+:root{--bg:#100d19;--panel:#1b1725;--fg:#f9f6ff;--muted:#b4adc5;--line:#ffffff24;--accent:#d2b6ff;--pink:#ff9acf;--font-display:Prompt,sans-serif;--font-body:"IBM Plex Sans Thai",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px;background:var(--bg)}body{margin:0;color:var(--fg);font:15px/1.65 var(--font-body);background:radial-gradient(ellipse at 12% 0,#42236370,transparent 32%),var(--bg)}a{color:inherit;text-decoration:none}button,input{font:inherit}img{display:block;max-width:100%}a:focus-visible,summary:focus-visible{outline:2px solid var(--pink);outline-offset:4px}.shell{width:min(1280px,calc(100% - 72px));margin:auto}.preview{padding:8px 0;text-align:center;font-size:11px;background:#251d37;color:#e6d6ff;letter-spacing:.025em}.nav{position:sticky;top:0;z-index:20;background:#100d19ed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav-inner{height:73px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{display:inline-flex;align-items:center;gap:8px}.mav-symbol{width:38px;height:38px}.mav-word{display:inline-flex;align-items:center;font:700 27px/1 Prompt,sans-serif;letter-spacing:-.065em}.mav-play-o{width:.93em;height:.93em;margin:0 .03em}.navlinks{display:flex;gap:27px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}.nav-cta,.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;font-weight:700;padding:13px 22px;border:1px solid transparent;border-radius:8px;transition:.2s}.nav-cta,.button.primary{background:#dfcaff;color:#1b1030}.button.secondary{border-color:#ffffff4a;background:#ffffff0b}.button:hover,.nav-cta:hover{filter:brightness(1.13);transform:translateY(-2px)}
+.hero{position:relative;overflow:hidden;min-height:650px;border-bottom:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:65px 0 35px;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100d19 0%,#100d1950 34%,#100d1950 66%,#100d19 100%),linear-gradient(0deg,#100d19 0%,#100d1955 50%,#100d19 100%),url('/mavory/assets/hero.jpg') center 40%/cover;z-index:-2;opacity:.6}.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#23163742,transparent 60%);z-index:-1}.hero-content{width:min(850px,calc(100% - 36px));margin:auto;position:relative;z-index:2}.kicker{font:600 11px/1.5 var(--font-body);letter-spacing:.24em;color:#e6b5ff;text-transform:uppercase}.hero h1{font:600 clamp(44px,7.4vw,98px)/1.12 Prompt,sans-serif;letter-spacing:-.065em;margin:25px 0 18px;text-shadow:0 8px 40px #0009}.hero h1 em{display:block;font-style:normal;background:linear-gradient(100deg,#ffd7ec,#d7b6ff 45%,#b9c6ff);background-clip:text;color:transparent}.hero p{max-width:620px;margin:0 auto;font-size:17px;color:#ded7e9}.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 19px}.release{font-size:12px;color:#d4bde9}.release b{border:1px solid #ffffff33;padding:3px 8px;border-radius:5px;font-weight:500}.cinema-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(1000px,calc(100% - 36px));margin:35px auto 0;transform:rotate(-1.5deg)}.cinema-strip figure{margin:0;position:relative;aspect-ratio:2.1;overflow:hidden;border:1px solid #ffffff42;border-radius:7px;background:#21182f}.cinema-strip img{width:100%;height:100%;object-fit:cover;object-position:center 35%}.cinema-strip figcaption{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#100d19ee);text-align:left;padding:15px 8px 5px;font-size:10px;letter-spacing:.15em;color:white}.techline{display:flex;align-items:center;justify-content:center;gap:25px;flex-wrap:wrap;padding:21px 0;border-bottom:1px solid var(--line);font:500 16px Prompt,sans-serif;color:#ded6ed}.techline small{font:500 11px var(--font-body);letter-spacing:.13em;color:#a59cb6}
+.section{padding:62px 0 0}.heading{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.heading h2,.guides h2,.contact h2{font:600 clamp(26px,3.6vw,42px)/1.3 Prompt,sans-serif;letter-spacing:-.035em;margin:5px 0 0}.heading p{color:var(--muted);margin:0;max-width:390px}.eyebrow{font:600 10px var(--font-body);letter-spacing:.18em;color:#d3b0ff}
+.bento{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.feature{border:1px solid var(--line);border-radius:18px;min-width:0;overflow:hidden;padding:29px;background:#1e172a;position:relative}.feature.lead-feature{grid-row:span 2;min-height:390px;background:linear-gradient(0deg,#140e20 5%,#140e2088 50%,#140e2022),url('/mavory/assets/filmstrip.jpg') center/cover;display:flex;flex-direction:column;justify-content:flex-end}.feature h3{font:600 28px/1.3 Prompt,sans-serif;margin:5px 0}.feature p{margin:4px 0 0;color:#d5cbe3}.feature .num{font-size:11px;letter-spacing:.15em;color:#e9b4ff}.feature:nth-child(2){background:radial-gradient(ellipse at 95% 0,#6c427b80,transparent 55%),#1c1728}.feature:nth-child(3){background:radial-gradient(ellipse at 95% 0,#514f9470,transparent 55%),#1c1728}.feature .symbol{font-size:42px;line-height:1.2;color:#e3bfff}
+.product{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:16px;background:#1b1726}.product-info{padding:32px;background:radial-gradient(ellipse at 0 0,#68418b55,transparent 70%),#211a30}.product.flow .product-info{background:radial-gradient(ellipse at 0 0,#514a8c80,transparent 70%),#1b1b33}.product-info h3{font:600 32px/1.3 Prompt,sans-serif;letter-spacing:-.035em;margin:8px 0 12px}.product-info p{color:var(--muted);margin:0}.product-detail{padding:29px;min-width:0}.product-features{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;color:#e0d8ee;font-size:14px}.product-features li:before{content:"✦";margin-right:8px;color:#d8b3ff}.product-features li{min-width:0}.product-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.product-price{min-width:0;border:1px solid #ffffff28;border-radius:10px;background:#251e33;padding:15px 12px}.product-price.best{background:#3e2c50;border-color:#d7b7ff90}.product-price label,.product-price small{display:block;font-size:11px;color:#c1b3d4}.product-price strong{display:block;font:600 26px Prompt,sans-serif;color:#ead9ff;white-space:nowrap}.trial-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.trial-chip{padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;gap:8px;justify-content:space-between;font-size:13px}.product-promo{font-size:12px;color:#dec6ff;line-height:1.7}.req{padding:12px 14px;border:1px solid #d8ad6145;border-radius:9px;background:#352b264f;color:#ecd8ba;font-size:12px;margin:12px 0}.req>b{display:block}.product-note{font-size:12px;color:var(--muted);margin:12px 0 0}.product-cta{display:block;padding:12px;border-radius:8px;background:#dfcaff;color:#1c1231;text-align:center;font-weight:700;margin-top:8px}.product-cta.ghost{background:transparent;color:#f2e7ff;border:1px solid #ffffff30}.flow-box{border:1px solid var(--line);border-radius:12px;padding:15px;background:#241f35;margin-bottom:10px}.flow-box.full{border-color:#d7b7ff55}.fb-head{display:flex;justify-content:space-between;font-size:12px;color:#d5c4f0}.fb-price{font:600 30px Prompt,sans-serif;color:#dfcaff}.fb-price small{font:400 12px var(--font-body);color:var(--muted)}.fb-desc{font-size:13px;color:#c4bbd3;margin:4px 0 8px}
+.download-zone{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#1b1725}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:22px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;min-width:0}.card:nth-child(2n){border-right:0}.card:nth-last-child(-n+2){border-bottom:0}.card.you{background:#3b2b514d}.card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;grid-column:1/-1}.ico{width:40px;height:40px;background:#3d3053;display:grid;place-items:center;border-radius:10px}.ico svg{width:22px;height:22px;color:#e2c6ff}.card h2{font:600 19px Prompt,sans-serif;margin:0}.kind,.desc{color:var(--muted);font-size:12px;margin:0}.tag{font-size:10px;background:#dec7ff;color:#231333;border-radius:5px;padding:2px 6px}.v{font-size:10px;color:#d6b9ff}.actions{display:grid;gap:6px}.btn{display:flex;justify-content:center;align-items:center;gap:6px;text-align:center;min-height:34px;padding:8px;border-radius:6px;font-size:12px;font-weight:600}.btn svg{width:14px;height:14px}.btn.primary{background:#e0c8ff;color:#241733}.btn.ghost{border:1px solid #ffffff2d}.btn.off{opacity:.55}
+.notice{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:20px;background:#251c2d;font-size:13px;color:#e1cee9}.notice summary{display:flex;align-items:center;gap:8px;cursor:pointer}.nt-text{flex:1}.nt-more{font-size:12px;color:#d8b4ff}.nt-more .b,.notice[open] .nt-more .a{display:none}.notice[open] .nt-more .b{display:inline}.nt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nt-card{border:1px solid var(--line);border-radius:8px;padding:10px}.nt-card h3{margin:0}.nt-card ul{padding-left:19px}.nt-card a{color:#e4c2ff;text-decoration:underline}
+.account-zone{display:grid;grid-template-columns:1fr 1fr;gap:14px}.account-box{padding:26px;border-radius:16px;background:linear-gradient(125deg,#34253f,#21182c);border:1px solid var(--line)}.account-box h3{font:600 23px Prompt,sans-serif;margin:6px 0}.account-box p{font-size:14px;color:var(--muted);margin:0 0 14px}.guides,.contact{padding:54px 0 0}.g-sub,.section-sub{color:var(--muted);margin:8px 0 20px}.guide-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.guide-card{display:flex;flex-direction:column;gap:8px;min-width:0}.g-thumb{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:9px;background:#251e32}.g-thumb img{width:100%;height:100%;object-fit:cover}.g-play{position:absolute;bottom:8px;left:8px;background:#e3c7ff;color:#261534;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}.g-tag{font-size:11px;color:#d9baff}.g-title{font-size:14px}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.contact-btn{display:flex;align-items:center;gap:14px;padding:18px;background:#21192e;border:1px solid var(--line);border-radius:10px}.contact-btn svg{width:28px;height:28px;color:#c6adff}.contact-btn span{flex:1}.contact-btn small{display:block;color:var(--muted)}.contact-btn i{font-style:normal}.footer{margin:45px 0 0;padding:20px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+@media(max-width:900px){.shell{width:calc(100% - 36px)}.navlinks{gap:15px}.hero{min-height:580px}.product{grid-template-columns:1fr}.product-info,.product-detail{padding:22px}.grid{grid-template-columns:1fr}.card,.card:nth-child(2n),.card:nth-last-child(-n+2){border-right:0;border-bottom:1px solid var(--line)}.card:last-child{border-bottom:0}.guide-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.shell{width:calc(100% - 28px)}.nav-inner{height:60px}.navlinks{display:none}.mav-symbol{width:31px;height:31px}.mav-word{font-size:23px}.nav-cta{padding:9px 12px;font-size:12px}.hero{padding:42px 0 25px;min-height:0}.hero h1{font-size:clamp(39px,11vw,60px)}.hero p{font-size:14px}.hero-buttons .button{width:100%}.cinema-strip{grid-template-columns:repeat(4,1fr);gap:4px;margin-top:23px}.cinema-strip figure{aspect-ratio:.8}.cinema-strip figcaption{font-size:7px;padding:8px 4px 3px}.techline{gap:12px;font-size:12px}.techline small{width:100%;text-align:center}.section{padding-top:40px}.heading{display:block}.heading p{margin-top:7px;font-size:13px}.bento,.account-zone,.contact-grid{grid-template-columns:1fr}.feature.lead-feature{grid-row:auto;min-height:280px}.feature{padding:20px}.feature h3{font-size:23px}.product-info h3{font-size:26px}.product-info,.product-detail{padding:17px}.product-features{grid-template-columns:1fr}.product-price{padding:10px 6px}.product-price strong{font-size:21px}.product-price label,.product-price small{font-size:10px}.card{padding:16px;grid-template-columns:1fr}.card-top{grid-column:1}.nt-grid{grid-template-columns:1fr}.guide-grid{grid-template-columns:repeat(2,1fr)}.footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body><nav class="nav"><div class="shell nav-inner"><a class="logo brand-v2" href="/mavory/" aria-label="MAVORY"><svg class="mav-symbol" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mavTile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4e16a3"/><stop offset=".5" stop-color="#280c65"/><stop offset="1" stop-color="#120729"/></linearGradient><linearGradient id="mavRibbon" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#a049ff"/><stop offset=".48" stop-color="#ee69ff"/><stop offset="1" stop-color="#8ceaff"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="16" fill="url(#mavTile)"/><path d="M8.5 32 17 17.5Q19.5 13 22 18l4.4 8.2 5-8.7q3-4.5 5.5.4L42 31" fill="none" stroke="#852dff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/><path d="M8.5 32 17 17.5Q19.5 13 22 18l4.4 8.2 5-8.7q3-4.5 5.5.4L42 31" fill="none" stroke="url(#mavRibbon)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/><path d="m14 26 4-7 2.6 4.7" fill="none" stroke="#fceaff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/><path d="M6 39h27" stroke="#913dff" stroke-opacity=".25" stroke-linecap="round"/></svg><span class="mav-word">MAV<svg class="mav-play-o" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mavRing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#785aff"/><stop offset=".45" stop-color="#ff5894"/><stop offset=".78" stop-color="#ffbd77"/><stop offset="1" stop-color="#ff71c3"/></linearGradient></defs><circle cx="16" cy="16" r="11.8" fill="#131125" stroke="url(#mavRing)" stroke-width="6.2"/><path d="M13 10.6 22 16l-9 5.4Z" fill="#fff0f7"/></svg>RY</span></a><div class="navlinks"><a href="#products">ผลิตภัณฑ์</a><a href="#downloads">ดาวน์โหลด</a><a href="#guides">คู่มือ</a><a href="#contact">ติดต่อ</a></div><a class="nav-cta" href="./signup/index.htm">สร้างบัญชี ↗</a></div></nav>
+<header class="hero"><div class="hero-content"><div class="kicker">MAVORY · THE CREATIVE FRONTIER</div><h1>ทุกเรื่องราว<em>เริ่มต้นที่คุณ</em></h1><p>เปลี่ยนไอเดียเป็นละครสั้น คลิปขายสินค้า และคอนเทนต์ด้วย AI จัดการงานสร้างสรรค์ตั้งแต่คิดเรื่อง ออกแบบตัวละคร จนถึง Storyboard ในที่เดียว</p><div class="hero-buttons"><a class="button primary" href="#downloads">เริ่มดาวน์โหลด MAVORY ↓</a><a class="button secondary" href="#products">สำรวจเครื่องมือ ↗</a></div><div class="release"><b id="ver"></b> <span id="ready-text"></span></div></div><div class="cinema-strip"><figure><img src="/mavory/assets/ch-01.webp" alt="ตัวอย่างภาพตัวละคร 01"><figcaption>FRAME / 01</figcaption></figure><figure><img src="/mavory/assets/ch-02.webp" alt="ตัวอย่างภาพตัวละคร 02"><figcaption>FRAME / 02</figcaption></figure><figure><img src="/mavory/assets/ch-03.webp" alt="ตัวอย่างภาพตัวละคร 03"><figcaption>FRAME / 03</figcaption></figure><figure><img src="/mavory/assets/ch-04.webp" alt="ตัวอย่างภาพตัวละคร 04"><figcaption>FRAME / 04</figcaption></figure></div></header>
+<div class="shell"><div class="techline"><small>SUPPORTED WORKFLOWS</small><span>◈ Meta AI</span><span>✦ Grok</span><span>◉ Google Flow</span></div>
+<section class="section"><div class="heading"><div><div class="eyebrow">01 / CREATIVE WORKFLOW</div><h2>สร้างโลกของคุณเอง</h2></div><p>จากเรื่องราว ไปสู่ตัวละครและฉากที่พร้อมสำหรับการสร้างวิดีโอ</p></div><div class="bento"><article class="feature lead-feature"><span class="num">01 / STORYBOARD</span><h3>เล่าเรื่องอย่างเป็นระบบ</h3><p>คิดพล็อต จัดโครงบท และแบ่งฉากสำหรับละครสั้นหรือคลิปขายสินค้า</p></article><article class="feature"><div class="symbol">✳</div><span class="num">02 / CHARACTER DESIGN</span><h3>ออกแบบตัวละครและโลก</h3><p>วางภาพตัวละคร ฉาก และสไตล์ให้ตรงกับโปรเจกต์</p></article><article class="feature"><div class="symbol">◈</div><span class="num">03 / AI VIDEO</span><h3>เชื่อมต่อเวิร์กโฟลว์ AI</h3><p>เลือกสร้างวิดีโอผ่าน Meta AI, Grok หรือ Google Flow</p></article></div></section>
+<section class="section" id="products"><div class="heading"><div><div class="eyebrow">02 / PRODUCTS & PRICING</div><h2>เลือกเครื่องมือของคุณ</h2></div><p>สองเวิร์กโฟลว์สำหรับครีเอเตอร์ เลือกแพ็กเกจที่เหมาะกับงาน</p></div>
+<article class="product"><div class="product-info"><div class="eyebrow">MAVORY / 01</div><h3>Meta AI<br>& Grok</h3><p>สำหรับ Affiliate ร้านค้าออนไลน์ และคนทำละครสั้น วางเรื่อง ออกแบบฉาก และจัดการโปรเจกต์</p><a class="product-cta" href="./order/">สั่งซื้อ / แจ้งโอน ↗</a><a class="product-cta ghost meta-guide" href="https://www.youtube.com/watch?v=fqZxmxwr60c" target="_blank" rel="noopener">▶ สอนใช้งานแอป MAVORY (วิดีโอ)</a></div><div class="product-detail"><ul class="product-features">
         <li>ช่วยคิดพล็อตและจัดโครงบท</li>
         <li>สร้างตัวละครและออกแบบฉาก</li>
         <li>สร้าง Storyboard แบ่งเป็นฉาก</li>
         <li>ส่งต่อการสร้างวิดีโอผ่าน Meta AI และ Grok</li>
         <li>จัดการโปรเจกต์ใน MAVORY</li>
-      </ul>
-      <div class="req"><b>⚠️ ข้อจำกัดการใช้งาน</b><span>ต้องมีแพ็กเกจ <b>Meta AI (Meta One Core)</b> ของตัวเอง สำหรับสร้างรูปและวิดีโอผ่าน Meta AI</span></div>
-      <div class="product-prices" aria-label="แพ็กเกจซื้อขาด MAVORY Meta AI และ Grok">
+      </ul><div class="req"><b>⚠️ ข้อจำกัดการใช้งาน</b><span>ต้องมีแพ็กเกจ <b>Meta AI (Meta One Core)</b> ของตัวเอง สำหรับสร้างรูปและวิดีโอผ่าน Meta AI</span></div><div class="product-prices" aria-label="แพ็กเกจซื้อขาด MAVORY Meta AI และ Grok">
         <div class="product-price"><label>🛒 SELL</label><strong>299 ฿</strong><small>คลิปขายสินค้า · ซื้อขาด</small></div>
         <div class="product-price"><label>🎬 DRAMA</label><strong>499 ฿</strong><small>ละครสั้น · ซื้อขาด</small></div>
         <div class="product-price best"><label>👑 COMPLETE</label><strong>649 ฿</strong><small>ครบ 2 ฟีเจอร์ · ซื้อขาด</small></div>
-      </div>
-      <div class="trial-row" aria-label="แพ็กเกจทดลอง">
+      </div><div class="trial-row" aria-label="แพ็กเกจทดลอง">
         <div class="trial-chip"><span>🎁 ทดลองฟรี</span><b>1 วัน</b></div>
         <div class="trial-chip"><span>⭐ ทดลอง 7 วัน</span><b>99 ฿</b></div>
-      </div>
-      <p class="product-promo">🔥 อัปเกรดจากทดลอง 7 วัน: <b>SELL +200</b> · <b>DRAMA +400</b> · <b>COMPLETE +550 ฿</b><br>❤️ ซื้อขาดตลอดชีพ ไม่มีรายเดือน!</p>
-      <div class="signup-box" id="order">
-        <div class="su-head">
-          <div><div class="eyebrow">ORDER</div><h3 class="dl-title">สั่งซื้อ MAVORY</h3>
-          <p class="dl-sub">เลือกแพ็ก โอนผ่านพร้อมเพย์ แล้วแนบสลิป ระบบตรวจสลิปให้อัตโนมัติ</p></div>
-        </div>
-        <a class="su-btn" href="./order/">🛒 สั่งซื้อ / แจ้งโอน</a>
-      </div>
-      <div class="signup-box" id="signup">
-        <div class="su-head">
-          <div><div class="eyebrow">ACCOUNT</div><h3 class="dl-title">สร้างบัญชี MAVORY</h3>
-          <p class="dl-sub">สมัครครั้งเดียว ใช้ชื่อผู้ใช้และรหัสผ่านนี้เข้าสู่ระบบในแอป คีย์ที่ผูกกับบัญชีจะตามไปทุกเครื่อง</p></div>
-        </div>
-        <a class="su-btn" href="./signup/index.htm">👤 สร้างบัญชี MAVORY</a>
-      </div>
-      <div class="dl-box" aria-label="เลือกอุปกรณ์ของคุณ">
-        <div class="eyebrow">DOWNLOAD</div>
-        <h3 class="dl-title">เลือกอุปกรณ์ของคุณ</h3>
-        <p class="dl-sub">กด “ดาวน์โหลด” เพื่อโหลดตัวติดตั้ง หรือกด “วิธีติดตั้งและใช้งาน” เพื่อดูวิดีโอสอนก่อน</p>
-        <div class="grid" id="grid"></div>
-      </div>
-      <a class="product-cta ghost meta-guide" href="https://www.youtube.com/watch?v=fqZxmxwr60c" target="_blank" rel="noopener">▶ สอนใช้งานแอป MAVORY (วิดีโอ)</a>
-      <p class="product-note">ราคาไม่รวมค่าบริการหรือเครดิตของ Meta AI และ Grok (ถ้ามี) ซึ่งเป็นค่าใช้จ่ายแยกต่างหาก</p>
-    </article>
-
-    <article class="product-card flow">
-      <div class="product-topline">
-        <div class="product-brand">MAVORY <span>Flow</span></div>
-        <span class="product-pill">GOOGLE FLOW</span>
-      </div>
-      <h2>สร้างวิดีโอคุณภาพสูง<br><span>ด้วย Google Flow</span></h2>
-      <p class="product-desc">สำหรับผู้ที่ต้องการสร้างวิดีโอภาพยนตร์ คลิปสินค้า คลิปโฆษณา และคอนเทนต์ภาพเคลื่อนไหว พร้อมจัดการโปรเจกต์ผ่าน MAVORY</p>
-      <ul class="product-features">
+      </div><p class="product-promo">🔥 อัปเกรดจากทดลอง 7 วัน: <b>SELL +200</b> · <b>DRAMA +400</b> · <b>COMPLETE +550 ฿</b><br>❤️ ซื้อขาดตลอดชีพ ไม่มีรายเดือน!</p><p class="product-note">ราคาไม่รวมค่าบริการหรือเครดิตของ Meta AI และ Grok (ถ้ามี) ซึ่งเป็นค่าใช้จ่ายแยกต่างหาก</p></div></article>
+<article class="product flow"><div class="product-info"><div class="eyebrow">MAVORY / 02</div><h3>Flow<br>Studio</h3><p>เวิร์กโฟลว์สำหรับสร้างวิดีโอผ่าน Google Flow ทั้งละครสั้น โฆษณา และคอนเทนต์ภาพเคลื่อนไหว</p><ul class="product-features">
         <li>สร้างวิดีโอผ่าน Google Flow</li>
         <li>เลือกสไตล์ภาพให้เข้ากับงาน</li>
         <li>เหมาะกับคลิปสินค้าและโฆษณา</li>
@@ -320,9 +41,7 @@ a.man:hover{background:rgba(0,208,205,.055)}
         <li>แบ่งช็อตอัตโนมัติ พร้อมตัวล็อกให้ตัวละครต่อเนื่อง</li>
         <li>สร้างแคปชันแยกตามแพลตฟอร์ม ดาวน์โหลดคลิปและปก</li>
         <li>บันทึกโปรเจกต์ แล้วเปิดทำต่อภายหลังได้</li>
-      </ul>
-      <div class="req flow-req"><b>⚠️ ข้อจำกัดการใช้งาน</b><span>ต้องมี <b>เครดิต Google Flow</b> สำหรับสร้างวิดีโอ (ซื้อแยกจาก MAVORY)</span></div>
-      <div class="flow-box trial" aria-label="MAVORY Flow ทดลองฟรี">
+      </ul><div class="req flow-req"><b>⚠️ ข้อจำกัดการใช้งาน</b><span>ต้องมี <b>เครดิต Google Flow</b> สำหรับสร้างวิดีโอ (ซื้อแยกจาก MAVORY)</span></div></div><div class="product-detail"><div class="flow-box trial" aria-label="MAVORY Flow ทดลองฟรี">
         <div class="fb-head"><span class="fb-tag">ทดลองใช้</span><span class="fb-ver" id="flow-trial-v">รุ่น t4.0</span></div>
         <div class="fb-price free">ฟรี</div>
         <p class="fb-desc">ไม่ต้องใช้รหัส · ใช้ได้ทุกโหมดเหมือนตัวเต็ม · สูงสุด 4 ช็อตต่อโปรเจกต์ · ไฟล์รวมมีลายน้ำ · บันทึกโปรเจกต์ไม่ได้</p>
@@ -335,10 +54,21 @@ a.man:hover{background:rgba(0,208,205,.055)}
         <a class="product-cta fb-cta" id="flow-full" href="https://flow.google.com/shared/tool/fae4cc3c-309a-40b6-93d4-f374358d5f56" target="_blank" rel="noopener">เปิดใช้งาน MAVORY Flow ตัวเต็ม ↗</a>
         <a class="product-cta ghost fb-guide" href="https://www.youtube.com/watch?v=2WslDLDL6Cw" target="_blank" rel="noopener">▶ คู่มือ MAVORY Flow (วิดีโอสอนใช้งาน)</a>
       </div>
-      <p class="product-note">ต้องมีแพ็กเกจ Google Flow และเครดิตสำหรับสร้างวิดีโอ ค่าใช้จ่ายดังกล่าวแยกต่างหาก ไม่รวมในราคา MAVORY</p>
-    </article>
-  </section>
-  <section class="guides" id="guides" aria-label="วิดีโอสอนใช้งาน">
+      <p class="product-note">ต้องมีแพ็กเกจ Google Flow และเครดิตสำหรับสร้างวิดีโอ ค่าใช้จ่ายดังกล่าวแยกต่างหาก ไม่รวมในราคา MAVORY</p></div></article><details class="notice" aria-label="อ่านก่อนใช้งาน">
+    <summary><span class="nt-ico">📌</span><span class="nt-text"><b>อ่านก่อนใช้งาน</b> · MAVORY ไม่ได้รวมเครดิต AI ในราคาโปรแกรม ต้องมีแพ็กเกจหรือเครดิตของ Meta AI, Grok หรือ Google Flow เอง</span><span class="nt-more"><span class="a">ดูรายละเอียด</span><span class="b">ซ่อน</span></span></summary>
+    <div class="nt-body">
+      <p class="nt-lead">MAVORY ช่วยวางเรื่อง ทำ Storyboard และจัดการขั้นตอนสร้างวิดีโอ ส่วนการสร้างวิดีโอจริงใช้บริการ AI ที่คุณเลือก ซึ่งต้องสมัครและชำระเงินกับผู้ให้บริการโดยตรง</p>
+      <div class="nt-grid">
+        <div class="nt-card"><h3>🤖 Meta AI</h3><ul><li>AI ของ Meta (Facebook, Instagram) ใช้สร้างภาพและวิดีโอ</li><li>มีโควตาการใช้งาน เพิ่มได้ด้วยแพ็กเกจ Meta One: Core 169 ฿/เดือน · Premium 679 ฿/เดือน</li></ul><a href="https://www.meta.ai" target="_blank" rel="noopener">meta.ai ↗</a> <a href="https://www.meta.com/meta-one-plans/" target="_blank" rel="noopener">Meta One ↗</a></div>
+        <div class="nt-card"><h3>🚀 Grok</h3><ul><li>AI ของ xAI สร้างภาพและวิดีโอผ่าน Grok Imagine</li><li>มีโควตารายสัปดาห์ หมดแล้วต้องรอรีเซ็ต อัปเกรด หรือซื้อเครดิตเพิ่มกับ Grok</li></ul><a href="https://grok.com" target="_blank" rel="noopener">grok.com ↗</a></div>
+        <div class="nt-card"><h3>🎬 Google Flow</h3><ul><li>เครื่องมือสร้างวิดีโอของ Google (โมเดล Veo) ใช้ Google Flow Credits</li><li>บัญชีทั่วไปได้เครดิตทดลองวันละ 50 · แพ็กเกจ Google AI ได้เครดิตเพิ่มรายเดือน</li></ul><a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Google Flow ↗</a></div>
+      </div>
+      <p class="nt-foot">💜 เครดิตที่ใช้และผลลัพธ์ขึ้นอยู่กับแพ็กเกจ เครดิต และข้อจำกัดของบริการ AI ที่เลือกใช้ โปรดเตรียมบัญชีและเครดิตให้พร้อมก่อนใช้งาน</p>
+    </div>
+  </details></section>
+<section class="section" id="downloads"><div class="heading"><div><div class="eyebrow">03 / DOWNLOAD CENTER</div><h2>พร้อมสำหรับทุกอุปกรณ์</h2></div><p>เลือกตัวติดตั้งและคู่มือที่ตรงกับอุปกรณ์ของคุณ</p></div><div class="download-zone"><div id="grid" class="grid"><p style="padding:16px">กำลังโหลดข้อมูลรุ่นล่าสุด…</p></div></div></section>
+<section class="section" id="purchase"><div class="heading"><div><div class="eyebrow">04 / START CREATING</div><h2>เริ่มต้นกับ MAVORY</h2></div></div><div class="account-zone"><article class="account-box" id="order"><div class="eyebrow">CHECKOUT</div><h3>สั่งซื้อ MAVORY</h3><p>เลือกแพ็กเกจ โอนผ่านพร้อมเพย์ และแนบสลิป</p><a class="button primary" href="./order/">ไปหน้าสั่งซื้อ ↗</a></article><article class="account-box" id="signup"><div class="eyebrow">YOUR ACCOUNT</div><h3>สร้างบัญชี MAVORY</h3><p>สมัครครั้งเดียว ใช้บัญชีเดียวกันเข้าสู่ระบบในแอปทุกเครื่อง</p><a class="button secondary" href="./signup/index.htm">สมัครบัญชี ↗</a></article></div></section>
+<section class="guides" id="guides" aria-label="วิดีโอสอนใช้งาน">
     <div class="eyebrow">GUIDE</div>
     <h2 class="g-h">วิดีโอสอนใช้งาน</h2>
     <p class="g-sub">ดูก่อนเริ่มใช้งาน ตั้งแต่ติดตั้งจนสร้างคลิปและโพสต์ได้จริง</p>
@@ -364,10 +94,7 @@ a.man:hover{background:rgba(0,208,205,.055)}
         <span class="g-tag">ติดตั้งส่วนขยาย Chrome</span><span class="g-title">สอนการติดตั้ง Mavory Extension</span>
       </a>
     </div>
-  </section>
-
-  <main class="lower">
-    <section class="contact" aria-label="ติดต่อเรา">
+  </section><section class="contact" id="contact" aria-label="ติดต่อเรา">
       <div class="eyebrow">CONTACT</div>
       <h2 class="section-title">ติดต่อเรา</h2>
       <p class="section-sub">มีคำถามเรื่องการใช้งาน การสั่งซื้อ หรือติดปัญหา ทักมาได้เลย</p>
@@ -375,12 +102,7 @@ a.man:hover{background:rgba(0,208,205,.055)}
         <a class="contact-btn fbk" href="https://www.facebook.com/MavoryAi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/></svg><span><b>เพจ Facebook</b><small>Mavory.Ai · ติดตามข่าวสารและรุ่นใหม่</small></span><i>↗</i></a>
         <a class="contact-btn msg" href="https://m.me/MavoryAi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 4.97 0 11.11c0 3.5 1.74 6.62 4.47 8.66V24l4.09-2.24c1.09.3 2.24.46 3.44.46 6.63 0 12-4.97 12-11.11S18.63 0 12 0zm1.19 14.96l-3.06-3.26-5.97 3.26 6.57-6.97 3.13 3.26 5.9-3.26-6.57 6.97z"/></svg><span><b>ทักแชต Messenger</b><small>สอบถามและสั่งซื้อได้ทางอินบ็อกซ์</small></span><i>↗</i></a>
       </div>
-    </section>
-    <p class="foot">หากติดตั้งหรือใช้งานไม่ได้ ให้ลองกดปุ่ม “วิธีติดตั้งและใช้งาน” ในการ์ดด้านบนก่อน หรือติดต่อผู้ขายเพื่อขอความช่วยเหลือเพิ่มเติม</p>
-  </main>
-
-</div>
-<script>document.write('<script src="./releases.js?t='+Date.now()+'"><\/script>')</script>
+    </section><footer class="footer"><span>MAVORY · Creative technology</span><a href="#downloads">ดาวน์โหลด MAVORY ↑</a></footer></div><script>document.write('<script src="./releases.js?t='+Date.now()+'"><\/script>')</script>
 <script>
   var RELEASE = window.MAVORY_RELEASE || { version: "", downloads: [], manuals: [] };
   var DOWNLOADS = RELEASE.downloads, MANUALS = RELEASE.manuals;
