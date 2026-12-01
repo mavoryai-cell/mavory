@@ -126,8 +126,8 @@ input[aria-invalid=true]{border-color:var(--bad)}
 /* ===== ตั้งค่า (แก้ตรงนี้) ===== */
 var CONFIG = {
   SERVER: 'https://script.google.com/macros/s/AKfycby8DukKajrDIDDAhjxI41pjvoD50yJamnVX5MgMsk6a9Zo0inskodoldQ8mZMYDYhkU/exec', // URL เว็บแอป Apps Script ".../exec" ของระบบสั่งซื้อ · เว้นว่าง = ปิดรับออเดอร์อัตโนมัติ
-  PROMPTPAY: '',   // เบอร์มือถือหรือเลขบัตรประชาชนที่ผูกพร้อมเพย์ · เว้นว่าง = ไม่แสดง QR
-  PAY_TO: ''       // ข้อความใต้ QR เช่น "พร้อมเพย์ 08x-xxx-xxxx\nชื่อบัญชี ..."
+  PROMPTPAY: '004999008459066', // เบอร์มือถือหรือเลขบัตรประชาชนที่ผูกพร้อมเพย์ · เว้นว่าง = ไม่แสดง QR
+  PAY_TO: 'นาย เอกราช วิไลรัตน์\nกสิกรไทย 889-2-06211-1' // ข้อความใต้ QR เช่น "พร้อมเพย์ 08x-xxx-xxxx\nชื่อบัญชี ..."
 };
 /* ราคาแสดงผลเท่านั้น — ยอดที่ตรวจจริงอยู่ฝั่งเซิร์ฟเวอร์ */
 var PKGS = [
@@ -164,7 +164,7 @@ function tlv(id, v) { return id + ('0' + v.length).slice(-2) + v; }
 function crc16(s) { var c = 0xFFFF; for (var i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (var j = 0; j < 8; j++) c = c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1; c &= 0xFFFF; } return ('000' + c.toString(16).toUpperCase()).slice(-4); }
 function ppPayload(id, amount) {
   id = id.replace(/\D/g, '');
-  var acc = id.length >= 13 ? tlv('02', id) : tlv('01', ('0000000000000' + id.replace(/^0/, '66')).slice(-13));
+  var acc = id.length >= 15 ? tlv('03', id) : id.length === 13 ? tlv('02', id) : tlv('01', ('0000000000000' + id.replace(/^0/, '66')).slice(-13));
   var s = tlv('00', '01') + tlv('01', '12') + tlv('29', tlv('00', 'A000000677010111') + acc) +
           tlv('53', '764') + tlv('54', amount.toFixed(2)) + tlv('58', 'TH') + '6304';
   return s + crc16(s);
