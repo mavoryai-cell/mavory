@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#031015">
+<meta name="referrer" content="no-referrer">
+<title>สั่งซื้อ MAVORY</title>
+<meta name="description" content="สั่งซื้อ MAVORY โอนเงินแล้วแนบสลิป ระบบตรวจสลิปให้อัตโนมัติ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020b10;--surface:#07151d;--surface2:#0b1d26;--fg:#e9f4f7;--muted:#8fa8b3;--line:#183541;--line2:#25505f;--teal:#09e0d0;--blue:#24a9f3;--bad:#ff7b8f;--ok:#2fe0a8;--font-display:"Prompt","IBM Plex Sans Thai",system-ui,sans-serif;--font-body:"IBM Plex Sans Thai",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% 20%,rgba(0,195,172,.14),transparent 32%),radial-gradient(ellipse at 96% 40%,rgba(0,120,190,.12),transparent 30%),linear-gradient(115deg,#020a0d 0%,#031118 48%,#02090e 100%);color:var(--fg);font:15px/1.55 var(--font-body);overflow-x:hidden}
+a{color:var(--teal)}
+.page{width:min(460px,calc(100% - 32px));margin:0 auto;padding:28px 0 40px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.wordmark{font:700 16px var(--font-display);letter-spacing:.22em;color:#eaf7f8;text-decoration:none}
+.wordmark span{color:var(--teal)}
+.top a.back{color:var(--muted);font-size:13px;text-decoration:none}
+.top a.back:hover{color:var(--fg)}
+h1{font:700 clamp(26px,6vw,32px)/1.2 var(--font-display);margin:0 0 6px;letter-spacing:-.01em}
+h1 .gradient{background:linear-gradient(90deg,#04e5d1 5%,#3fa9f4 55%,#9b56ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#a0b8c2;margin:0 0 20px;font-size:14px}
+.card{border:1px solid rgba(29,199,227,.45);border-radius:18px;padding:22px 20px 20px;background:linear-gradient(145deg,rgba(6,22,30,.97),rgba(5,18,27,.94));box-shadow:0 0 26px rgba(0,180,215,.10)}
+.field{margin-bottom:15px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.inp{position:relative}
+input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line2);background:#04121a;color:var(--fg);font:15px var(--font-body);padding:0 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(9,224,208,.18)}
+input[aria-invalid=true]{border-color:var(--bad)}
+.inp input.pw{padding-right:48px}
+.eye{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.eye:hover,.eye:focus-visible{color:var(--fg);background:rgba(255,255,255,.05);outline:none}
+.hint{color:var(--muted);font-size:12.5px;margin-top:5px}
+.ferr{color:var(--bad);font-size:12.5px;margin-top:5px;min-height:0}
+.ferr:empty{display:none}
+.alert{border-radius:12px;padding:11px 13px;font-size:14px;margin:4px 0 14px;border:1px solid rgba(255,123,143,.45);background:rgba(255,80,110,.08);color:#ffc4cd}
+.alert[hidden]{display:none}
+.btn{width:100%;height:50px;border:0;border-radius:13px;font:600 16px var(--font-display);color:#02161a;background:linear-gradient(90deg,#09e0d0,#3fa9f4);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible{outline:3px solid rgba(9,224,208,.45);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(2,22,26,.35);border-top-color:#02161a;animation:sp .8s linear infinite;display:none}
+.btn[disabled] .spin{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.small{color:var(--muted);font-size:13px;text-align:center;margin-top:14px}
+.small a{text-decoration:none;font-weight:600}
+.done[hidden],.form[hidden]{display:none}
+.done h2{font:700 22px var(--font-display);margin:0 0 4px;color:var(--ok)}
+.done .who{color:var(--muted);margin:0 0 16px;font-size:14px}
+.done .who b{color:var(--fg);font-family:var(--mono);font-weight:500}
+.steps{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(4,18,26,.7)}
+.steps .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--font-display);color:#02161a;background:var(--teal)}
+.steps b{display:block;font-size:14.5px}
+.steps span{color:var(--muted);font-size:13px}
+.steps a.go{display:inline-block;margin-top:7px;font-weight:600;text-decoration:none;border:1px solid rgba(9,224,208,.55);border-radius:10px;padding:6px 12px;font-size:13px}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:20px}
+.foot a{text-decoration:none}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+.page{width:min(520px,calc(100% - 32px))}
+.pk{display:grid;gap:10px;margin-bottom:16px}
+.pk label.opt{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;margin:0;padding:12px 14px;border:1px solid var(--line2);border-radius:13px;background:#04121a;cursor:pointer;font-weight:500}
+.pk label.opt:hover{border-color:rgba(9,224,208,.6)}
+.pk input[type=radio]{width:18px;height:18px;margin:0;accent-color:#09e0d0}
+.pk .nm b{display:block;font:600 14.5px var(--font-display)}.pk .nm small{color:var(--muted);font-size:12px}
+.pk .pr{font:700 17px var(--font-display);color:var(--teal);white-space:nowrap}
+.pk label.opt.on{border-color:var(--teal);box-shadow:0 0 0 3px rgba(9,224,208,.14)}
+.pk label.opt.best .nm b:after{content:"คุ้มสุด";margin-left:6px;font:600 10px var(--mono);color:#02161a;background:var(--teal);border-radius:10px;padding:1px 7px;vertical-align:middle}
+.sec{font:600 10px var(--mono);letter-spacing:.13em;color:var(--teal);margin:4px 0 8px}
+.pay{text-align:center;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px;background:rgba(4,18,26,.7)}
+.pay .amt{font:700 28px var(--font-display);color:#f1f7fa}.pay .amt small{font-size:14px;color:var(--muted)}
+.pay canvas,.pay img{background:#fff;border-radius:10px;padding:8px;margin:10px auto 6px;display:block;max-width:220px}
+.pay .to{color:var(--muted);font-size:13px;white-space:pre-line}
+.drop{border:2px dashed var(--line2);border-radius:13px;padding:20px;text-align:center;cursor:pointer;color:var(--muted);font-size:14px}
+.drop.has{border-style:solid;padding:8px}.drop img{max-width:100%;max-height:360px;border-radius:9px;display:block;margin:0 auto}
+.closed{border-radius:12px;padding:11px 13px;font-size:14px;margin:0 0 16px;border:1px solid rgba(255,211,107,.45);background:rgba(255,196,92,.08);color:#ffe29a}
+.closed[hidden],.acc[hidden]{display:none}
+.res{margin-top:16px}
+.verdict{font:700 20px var(--font-display);text-align:center;padding:14px;border-radius:13px;margin-bottom:10px}
+.verdict.ok{background:rgba(47,224,168,.12);color:var(--ok)}.verdict.bad{background:rgba(255,123,143,.1);color:var(--bad)}
+.chk{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.chk:last-child{border-bottom:0}
+.chk small{display:block;color:var(--muted);font-size:12.5px}
+.btn.off .spin{display:none!important}
+.oid{font-family:var(--mono);color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top"><a class="wordmark" href="../download/">MAV<span>O</span>RY</a><a class="back" href="../download/">← กลับหน้าดาวน์โหลด</a></div>
+  <h1>สั่งซื้อ <span class="gradient">MAVORY</span></h1>
+  <p class="lead">เลือกแพ็ก โอนเงิน แล้วแนบสลิป ระบบจะตรวจสลิปให้อัตโนมัติ</p>
+
+  <div class="closed" id="closed" hidden>⏳ ระบบสั่งซื้ออัตโนมัติกำลังจะเปิดเร็ว ๆ นี้ ระหว่างนี้สั่งซื้อได้ทาง <a href="https://m.me/MavoryAi" target="_blank" rel="noopener">Messenger</a></div>
+
+  <div class="card">
+    <div class="sec">1 · เลือกแพ็กเกจ</div>
+    <div class="pk" id="pk"></div>
+
+    <div class="sec">2 · ข้อมูลผู้ซื้อ</div>
+    <div class="field"><label for="email">อีเมล (สำหรับรับรหัส/ยืนยันการซื้อ)</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="email2">ยืนยันอีเมลอีกครั้ง</label><input id="email2" type="email" autocomplete="off"></div>
+    <div class="field acc" id="accBox" hidden><label for="acc">ชื่อผู้ใช้ บัญชี MAVORY</label><input id="acc" autocomplete="username" placeholder="ชื่อผู้ใช้ที่ใช้เข้าสู่ระบบในแอป">
+      <div class="hint">สิทธิ์จะเปิดให้บัญชีนี้ · ยังไม่มีบัญชี? <a href="../signup/index.htm" target="_blank" rel="noopener">สร้างบัญชี MAVORY</a></div></div>
+
+    <div class="sec">3 · โอนเงิน</div>
+    <div class="pay"><div class="amt" id="amt">– <small>บาท</small></div><div id="qr"></div><div class="to" id="payTo"></div></div>
+
+    <div class="sec">4 · แนบสลิป</div>
+    <div class="drop" id="drop">แตะเพื่อเลือกรูปสลิป<br><small>JPG / PNG · ต้องเห็น QR มุมขวาล่างชัดเจน</small></div>
+    <input id="file" type="file" accept="image/*" hidden>
+    <div class="alert" id="err" hidden></div>
+    <button class="btn" id="go" type="button"><span class="spin"></span><span id="goTxt">ยืนยันการสั่งซื้อ</span></button>
+  </div>
+  <div class="res" id="res"></div>
+  <p class="foot">ติดปัญหา? ทัก <a href="https://m.me/MavoryAi" target="_blank" rel="noopener">Messenger MavoryAi</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+/* ===== ตั้งค่า (แก้ตรงนี้) ===== */
+var CONFIG = {
+  SERVER: '',      // URL เว็บแอป Apps Script ".../exec" ของระบบสั่งซื้อ · เว้นว่าง = ปิดรับออเดอร์อัตโนมัติ
+  PROMPTPAY: '',   // เบอร์มือถือหรือเลขบัตรประชาชนที่ผูกพร้อมเพย์ · เว้นว่าง = ไม่แสดง QR
+  PAY_TO: ''       // ข้อความใต้ QR เช่น "พร้อมเพย์ 08x-xxx-xxxx\nชื่อบัญชี ..."
+};
+/* ราคาแสดงผลเท่านั้น — ยอดที่ตรวจจริงอยู่ฝั่งเซิร์ฟเวอร์ */
+var PKGS = [
+  { id:'SELL',     name:'🛒 SELL',     sub:'คลิปขายสินค้า · ซื้อขาด',          price:299, acc:true },
+  { id:'DRAMA',    name:'🎬 DRAMA',    sub:'ละครสั้น · ซื้อขาด',               price:499, acc:true },
+  { id:'COMPLETE', name:'👑 COMPLETE', sub:'ครบ SELL + DRAMA · ซื้อขาด',      price:649, acc:true },
+  { id:'FLOW',     name:'🎥 MAVORY Flow ตัวเต็ม', sub:'ได้รหัสปลดล็อกทางอีเมล', price:349, acc:false },
+  { id:'ALL',      name:'💎 แพ็กรวม',  sub:'COMPLETE + MAVORY Flow',          price:699, acc:true, best:true }
+];
+if (/[?&]test=1/.test(location.search)) PKGS.push({ id:'TEST', name:'🧪 ทดสอบระบบ', sub:'ไม่ได้รับสิทธิ์ใด ๆ', price:1, acc:false });
+
+var $ = function (id) { return document.getElementById(id); };
+var sel = null, slip = '';
+
+$('pk').innerHTML = PKGS.map(function (p) {
+  return '<label class="opt' + (p.best ? ' best' : '') + '"><input type="radio" name="pk" value="' + p.id + '">' +
+    '<span class="nm"><b>' + p.name + '</b><small>' + p.sub + '</small></span><span class="pr">' + p.price + ' ฿</span></label>';
+}).join('');
+$('pk').addEventListener('change', function (e) {
+  sel = PKGS.filter(function (p) { return p.id === e.target.value; })[0];
+  [].forEach.call(document.querySelectorAll('.pk .opt'), function (l) { l.classList.toggle('on', l.contains(e.target)); });
+  $('accBox').hidden = !sel.acc;
+  $('amt').innerHTML = sel.price + ' <small>บาท</small>';
+  drawQR(sel.price);
+  $('payTo').textContent = CONFIG.PAY_TO || '';
+});
+
+if (!CONFIG.SERVER) { $('closed').hidden = false; $('go').disabled = true; $('go').classList.add('off'); $('goTxt').textContent = 'ยังไม่เปิดรับออเดอร์อัตโนมัติ'; }
+$('payTo').textContent = CONFIG.PAY_TO || (CONFIG.PROMPTPAY ? '' : 'เลือกแพ็กเกจเพื่อดูยอดที่ต้องโอน');
+
+/* ---- QR พร้อมเพย์ (มาตรฐาน EMVCo) ---- */
+function tlv(id, v) { return id + ('0' + v.length).slice(-2) + v; }
+function crc16(s) { var c = 0xFFFF; for (var i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (var j = 0; j < 8; j++) c = c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1; c &= 0xFFFF; } return ('000' + c.toString(16).toUpperCase()).slice(-4); }
+function ppPayload(id, amount) {
+  id = id.replace(/\D/g, '');
+  var acc = id.length >= 13 ? tlv('02', id) : tlv('01', ('0000000000000' + id.replace(/^0/, '66')).slice(-13));
+  var s = tlv('00', '01') + tlv('01', '12') + tlv('29', tlv('00', 'A000000677010111') + acc) +
+          tlv('53', '764') + tlv('54', amount.toFixed(2)) + tlv('58', 'TH') + '6304';
+  return s + crc16(s);
+}
+function drawQR(amount) {
+  if (!CONFIG.PROMPTPAY || !window.qrcode) return;
+  var q = qrcode(0, 'M'); q.addData(ppPayload(CONFIG.PROMPTPAY, amount)); q.make();
+  $('qr').innerHTML = q.createImgTag(5, 8);
+}
+
+/* ---- แนบสลิป ---- */
+$('drop').onclick = function () { $('file').click(); };
+$('file').addEventListener('change', function (e) {
+  var f = e.target.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () { shrink(rd.result, function (u) { slip = u; $('drop').classList.add('has'); $('drop').innerHTML = '<img alt="สลิป" src="' + u + '">'; }); };
+  rd.readAsDataURL(f);
+});
+function shrink(u, cb) {
+  if (u.length < 3.5e6) return cb(u);
+  var im = new Image();
+  im.onload = function () { var k = Math.min(1, 1800 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', .92)); };
+  im.src = u;
+}
+
+/* ---- ส่งออเดอร์ ---- */
+function err(m) { $('err').textContent = m; $('err').hidden = !m; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
+$('go').onclick = async function () {
+  err('');
+  var email = $('email').value.trim().toLowerCase(), acc = $('acc').value.trim();
+  if (!sel) return err('กรุณาเลือกแพ็กเกจ');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('อีเมลไม่ถูกต้อง');
+  if (email !== $('email2').value.trim().toLowerCase()) return err('อีเมลสองช่องไม่ตรงกัน');
+  if (sel.acc && !acc) return err('กรุณาใส่ชื่อผู้ใช้บัญชี MAVORY');
+  if (!slip) return err('กรุณาแนบรูปสลิป');
+  $('go').disabled = true; $('goTxt').textContent = 'กำลังตรวจสลิป…';
+  var r;
+  try {
+    var res = await fetch(CONFIG.SERVER, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, credentials:'omit', cache:'no-store', redirect:'follow',
+      body: JSON.stringify({ act:'order', pkg:sel.id, email:email, account: sel.acc ? acc : '', slip:slip }) });
+    r = await res.json();
+  } catch (e) { r = { ok:false, error:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง' }; }
+  $('go').disabled = false; $('goTxt').textContent = 'ยืนยันการสั่งซื้อ';
+  var h = '<div class="card"><div class="verdict ' + (r.ok ? 'ok">✅ ชำระเงินสำเร็จ' : 'bad">❌ ตรวจสลิปไม่ผ่าน') + '</div>';
+  if (r.ok) h += '<p>เลขออเดอร์ <b class="oid">' + esc(r.orderId) + '</b><br>' + esc(r.pkgName) + ' · ' + esc(r.price) + ' บาท<br>' +
+    (sel.id === 'TEST' ? 'นี่คือการทดสอบระบบ ไม่มีการเปิดสิทธิ์' : 'ระบบส่งอีเมลยืนยันไปที่ ' + esc(email) + ' แล้ว ทีมงานจะเปิดสิทธิ์ให้และแจ้งกลับทางอีเมล') + '</p>';
+  else if (r.error) h += '<p>' + esc(r.error) + '</p>';
+  if (r.checks) h += r.checks.map(function (c) { return '<div class="chk"><span>' + (c.pass ? '✅' : '❌') + '</span><span>' + esc(c.name) + '<small>' + esc(c.detail) + '</small></span></div>'; }).join('');
+  if (!r.ok) h += '<p class="small">ถ้าโอนแล้วจริงแต่ตรวจไม่ผ่าน ทัก <a href="https://m.me/MavoryAi" target="_blank" rel="noopener">Messenger</a> พร้อมสลิป</p>';
+  $('res').innerHTML = h + '</div>';
+  $('res').scrollIntoView({ behavior:'smooth' });
+};
+</script>
+</body>
+</html>
