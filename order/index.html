@@ -125,7 +125,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
 <script>
 /* ===== ตั้งค่า (แก้ตรงนี้) ===== */
 var CONFIG = {
-  SERVER: '',      // URL เว็บแอป Apps Script ".../exec" ของระบบสั่งซื้อ · เว้นว่าง = ปิดรับออเดอร์อัตโนมัติ
+  SERVER: 'https://script.google.com/macros/s/AKfycby8DukKajrDIDDAhjxI41pjvoD50yJamnVX5MgMsk6a9Zo0inskodoldQ8mZMYDYhkU/exec', // URL เว็บแอป Apps Script ".../exec" ของระบบสั่งซื้อ · เว้นว่าง = ปิดรับออเดอร์อัตโนมัติ
   PROMPTPAY: '',   // เบอร์มือถือหรือเลขบัตรประชาชนที่ผูกพร้อมเพย์ · เว้นว่าง = ไม่แสดง QR
   PAY_TO: ''       // ข้อความใต้ QR เช่น "พร้อมเพย์ 08x-xxx-xxxx\nชื่อบัญชี ..."
 };
@@ -134,6 +134,7 @@ var PKGS = [
   { id:'SELL',     name:'🛒 SELL',     sub:'คลิปขายสินค้า · ซื้อขาด',          price:299, acc:true },
   { id:'DRAMA',    name:'🎬 DRAMA',    sub:'ละครสั้น · ซื้อขาด',               price:499, acc:true },
   { id:'COMPLETE', name:'👑 COMPLETE', sub:'ครบ SELL + DRAMA · ซื้อขาด',      price:649, acc:true },
+  { id:'TRIAL7',   name:'⭐ ทดลอง 7 วัน', sub:'ครบ SELL + DRAMA · ใช้ได้ 7 วัน', price:99, acc:true },
   { id:'FLOW',     name:'🎥 MAVORY Flow ตัวเต็ม', sub:'ได้รหัสปลดล็อกทางอีเมล', price:349, acc:false },
   { id:'ALL',      name:'💎 แพ็กรวม',  sub:'COMPLETE + MAVORY Flow',          price:699, acc:true, best:true }
 ];
