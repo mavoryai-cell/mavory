@@ -151,6 +151,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
   var FIELD = { bad_user: 'u', user_taken: 'u', bad_email: 'e', email_taken: 'e', bad_pass: 'p', pass_mismatch: 'p2' };
   var $ = function (id) { return document.getElementById(id); };
   var f = $('f'), go = $('go'), alertEl = $('alert');
+  try { var mv0 = JSON.parse(sessionStorage.getItem('mvOrder') || 'null'); if (mv0 && mv0.email) $('e').value = mv0.email; } catch (x) {} // มาจากหน้าสั่งซื้อ
 
   // ปุ่มแสดง/ซ่อนรหัสผ่าน
   var EYE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -222,6 +223,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
       $('p').value = ''; $('p2').value = '';
       $('who').textContent = res.u || u;
       f.hidden = true; $('done').hidden = false; $('done').focus();
+      try { var mv = JSON.parse(sessionStorage.getItem('mvOrder') || 'null'); if (mv) { mv.account = res.u || u; sessionStorage.setItem('mvOrder', JSON.stringify(mv)); setTimeout(function () { location.href = '../order/' + (mv.test ? '?test=1' : ''); }, 1500); } } catch (x) {} // กลับไปชำระเงินต่อ
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, 0); }
       return;
     }
