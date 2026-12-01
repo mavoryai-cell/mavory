@@ -196,6 +196,11 @@ function pick(id) { var el = document.querySelector('.pk input[value="' + id + '
 try { var sv = JSON.parse(sessionStorage.getItem('mvOrder') || 'null'); if (sv) { if (sv.pkg) pick(sv.pkg); if (sv.email) { $('email').value = sv.email; $('email2').value = sv.email; } if (sv.account) { $('acc').value = sv.account; sessionStorage.removeItem('mvOrder'); } } } catch (e) {}
 $('goSignup').onclick = function (ev) { ev.preventDefault(); try { sessionStorage.setItem('mvOrder', JSON.stringify({ pkg: sel ? sel.id : '', email: $('email').value.trim(), test: /[?&]test=1/.test(location.search) })); } catch (e) {} location.href = '../signup/index.htm'; };
 
+/* ---- ตรวจชื่อผู้ใช้กับระบบทันทีที่กรอก ---- */
+var accMsg = document.createElement('div'); accMsg.className = 'ferr'; $('acc').insertAdjacentElement('afterend', accMsg); var accOk = null;
+async function checkAcc() { var u = $('acc').value.trim().toLowerCase(); accOk = null; accMsg.textContent = ''; $('acc').removeAttribute('aria-invalid'); if (!u || !CONFIG.SERVER) return; if (!/^[a-z0-9_.]{3,24}$/.test(u)) { accOk = false; } else { accMsg.style.color = 'var(--muted)'; accMsg.textContent = 'กำลังตรวจชื่อผู้ใช้…'; try { var res = await fetch(CONFIG.SERVER, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, credentials:'omit', redirect:'follow', body: JSON.stringify({ act:'acct_check', account:u }) }); var j = await res.json(); if (u !== $('acc').value.trim().toLowerCase()) return; accOk = j.ok ? !!j.exists : null; } catch (e) { accOk = null; } } if (accOk === false) { accMsg.style.color = ''; accMsg.textContent = '❌ ไม่พบชื่อผู้ใช้นี้ในระบบ ตรวจตัวสะกดอีกครั้ง หรือกดสมัครบัญชีด้านล่าง'; $('acc').setAttribute('aria-invalid', 'true'); } else if (accOk) { accMsg.style.color = 'var(--ok)'; accMsg.textContent = '✅ พบบัญชีนี้ในระบบ'; } else accMsg.textContent = ''; }
+$('acc').addEventListener('change', checkAcc); if ($('acc').value) checkAcc();
+
 /* ---- ส่งออเดอร์ ---- */
 function err(m) { $('err').textContent = m; $('err').hidden = !m; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
