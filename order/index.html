@@ -88,6 +88,9 @@ input[aria-invalid=true]{border-color:var(--bad)}
 .chk small{display:block;color:var(--muted);font-size:12.5px}
 .btn.off .spin{display:none!important}
 .oid{font-family:var(--mono);color:var(--fg)}.code{text-align:center;border:1px dashed var(--teal);border-radius:13px;padding:12px;margin:10px 0;color:var(--muted);font-size:13px}.code b{display:block;font:500 22px var(--mono);color:var(--teal);letter-spacing:.06em;margin-top:4px;user-select:all}.info{font-size:14px;line-height:1.7}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--line2);border-radius:14px;background:#04121a;margin-bottom:16px}.tabs button{border:0;background:transparent;padding:10px;border-radius:10px;font:600 14px var(--font-display);color:var(--muted);cursor:pointer}.tabs button.on{background:linear-gradient(90deg,#09e0d0,#3fa9f4);color:#02161a}
+.cur{border:1px solid rgba(255,211,107,.45);background:rgba(255,196,92,.08);border-radius:13px;padding:12px 14px;margin-bottom:16px;font-size:14px}.cur[hidden],#upBox[hidden]{display:none}.cur b{color:#ffe29a}.cur small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.pk .pr small{display:block;font:500 11px var(--font-body);color:var(--muted);text-align:right;text-decoration:line-through}.left{font:600 10px var(--mono);color:#ffd36b;border:1px solid rgba(255,211,107,.5);border-radius:10px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap}.pk label.opt.off{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -98,7 +101,9 @@ input[aria-invalid=true]{border-color:var(--bad)}
 
   <div class="closed" id="closed" hidden>⏳ ระบบสั่งซื้ออัตโนมัติกำลังจะเปิดเร็ว ๆ นี้ ระหว่างนี้สั่งซื้อได้ทาง <a href="https://m.me/MavoryAi" target="_blank" rel="noopener">Messenger</a></div>
 
+  <div class="tabs" id="tabs"><button type="button" class="on" data-m="new">🛒 ซื้อใหม่</button><button type="button" data-m="up">⬆️ อัปเกรด</button></div>
   <div class="card">
+    <div id="upBox" hidden><div class="sec">1 · บัญชีที่จะอัปเกรด</div><div id="upAcc"></div><div class="field"><label for="fcode">มีเฉพาะ MAVORY Flow? ใส่รหัสปลดล็อก Flow (ถ้าไม่มีให้เว้นว่าง)</label><input id="fcode" autocomplete="off" placeholder="XXXX-XXXX-XXXX"></div><div class="cur" id="cur" hidden></div></div>
     <div class="sec">1 · เลือกแพ็กเกจ</div>
     <div class="pk" id="pk"></div>
 
@@ -148,7 +153,7 @@ $('pk').innerHTML = PKGS.map(function (p) {
     '<span class="nm"><b>' + p.name + '</b><small>' + p.sub + '</small></span><span class="pr">' + p.price + ' ฿</span></label>';
 }).join('');
 $('pk').addEventListener('change', function (e) {
-  sel = PKGS.filter(function (p) { return p.id === e.target.value; })[0];
+  sel = (typeof mode !== 'undefined' && mode === 'up') ? (function () { var o = upInfo.options.filter(function (x) { return x.to === e.target.value; })[0]; return { id: o.to, price: o.price, acc: true, up: true }; })() : PKGS.filter(function (p) { return p.id === e.target.value; })[0];
   [].forEach.call(document.querySelectorAll('.pk .opt'), function (l) { l.classList.toggle('on', l.contains(e.target)); });
   $('accBox').hidden = !sel.acc;
   $('amt').innerHTML = sel.price + ' <small>บาท</small>';
@@ -201,6 +206,19 @@ var accMsg = document.createElement('div'); accMsg.className = 'ferr'; $('acc').
 async function checkAcc() { var u = $('acc').value.trim().toLowerCase(); accOk = null; accMsg.textContent = ''; $('acc').removeAttribute('aria-invalid'); if (!u || !CONFIG.SERVER) return; if (!/^[a-z0-9_.]{3,24}$/.test(u)) { accOk = false; } else { accMsg.style.color = 'var(--muted)'; accMsg.textContent = 'กำลังตรวจชื่อผู้ใช้…'; try { var res = await fetch(CONFIG.SERVER, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, credentials:'omit', redirect:'follow', body: JSON.stringify({ act:'acct_check', account:u }) }); var j = await res.json(); if (u !== $('acc').value.trim().toLowerCase()) return; accOk = j.ok ? !!j.exists : null; } catch (e) { accOk = null; } } if (accOk === false) { accMsg.style.color = ''; accMsg.textContent = '❌ ไม่พบชื่อผู้ใช้นี้ในระบบ ตรวจตัวสะกดอีกครั้ง หรือกดสมัครบัญชีด้านล่าง'; $('acc').setAttribute('aria-invalid', 'true'); } else if (accOk) { accMsg.style.color = 'var(--ok)'; accMsg.textContent = '✅ พบบัญชีนี้ในระบบ'; } else accMsg.textContent = ''; }
 $('acc').addEventListener('change', checkAcc); if ($('acc').value) checkAcc();
 
+/* ---- โหมดอัปเกรด + จำนวนแพ็กรวมคงเหลือ ---- */
+var mode = 'new', upInfo = null, allLeft = null, accHome = $('accBox').parentNode, accNext = $('accBox').nextSibling;
+function post(body) { return fetch(CONFIG.SERVER, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, credentials:'omit', redirect:'follow', body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+function leftTag() { return allLeft == null ? '' : ' <span class="left">' + (allLeft > 0 ? 'เหลือ ' + allLeft + ' สิทธิ์' : 'หมดแล้ว') + '</span>'; }
+function renderNew() { $('pk').innerHTML = PKGS.map(function (p) { var off = p.id === 'ALL' && allLeft === 0; return '<label class="opt' + (p.best ? ' best' : '') + (off ? ' off' : '') + '"><input type="radio" name="pk" value="' + p.id + '"' + (off ? ' disabled' : '') + '><span class="nm"><b>' + p.name + (p.id === 'ALL' ? leftTag() : '') + '</b><small>' + p.sub + '</small></span><span class="pr">' + p.price + ' ฿</span></label>'; }).join(''); }
+function renderUp() { var h; if (!upInfo) h = '<div class="hint">ใส่ชื่อผู้ใช้ด้านบนก่อน ระบบจะแสดงแพ็กที่อัปเกรดได้</div>'; else if (!upInfo.options.length) h = '<div class="hint">แพ็กปัจจุบันของบัญชีนี้ไม่มีรายการอัปเกรด' + (upInfo.from === 'none' || upInfo.from === 'trial' ? ' กรุณาเลือกแท็บ "ซื้อใหม่"' : '') + '</div>'; else h = upInfo.options.map(function (o) { return '<label class="opt' + (o.soldOut ? ' off' : '') + '"><input type="radio" name="pk" value="' + o.to + '"' + (o.soldOut ? ' disabled' : '') + '><span class="nm"><b>' + esc(o.name) + (o.to === 'ALL' ? leftTag() : '') + '</b><small>จ่ายเฉพาะส่วนต่าง</small></span><span class="pr">+' + o.price + ' ฿<small>ราคาเต็ม ' + o.full + ' ฿</small></span></label>'; }).join(''); $('pk').innerHTML = h; }
+function resetSel() { sel = null; $('amt').innerHTML = '– <small>บาท</small>'; $('qr').innerHTML = ''; }
+function setMode(m) { mode = m; [].forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.getAttribute('data-m') === m); }); resetSel(); $('upBox').hidden = m !== 'up'; $('pk').previousElementSibling.textContent = m === 'up' ? '2 · เลือกแพ็กที่จะอัปเกรดเป็น' : '1 · เลือกแพ็กเกจ'; [].forEach.call(document.querySelectorAll('.card > .sec'), function (s, i) { s.textContent = (i + (m === 'up' ? 2 : 1)) + s.textContent.replace(/^\d+/, ''); }); $('goTxt').textContent = !CONFIG.SERVER ? $('goTxt').textContent : m === 'up' ? 'ยืนยันการอัปเกรด' : 'ยืนยันการสั่งซื้อ'; if (m === 'up') { $('upAcc').appendChild($('accBox')); $('accBox').hidden = false; renderUp(); loadUp(); } else { accHome.insertBefore($('accBox'), accNext); $('accBox').hidden = true; renderNew(); } }
+async function loadUp() { var u = $('acc').value.trim().toLowerCase(); upInfo = null; $('cur').hidden = true; if (mode !== 'up') return; renderUp(); resetSel(); if (!u) return; try { var j = await post({ act:'upgrade_info', account:u, flowCode:$('fcode').value.trim() }); if (mode !== 'up' || u !== $('acc').value.trim().toLowerCase()) return; if (j.ok && j.exists) { upInfo = j; allLeft = j.allLeft; $('cur').hidden = false; $('cur').innerHTML = 'แพ็กปัจจุบัน: <b>' + esc(j.fromName) + '</b>' + (j.flowMsg ? '<small>⚠️ ' + esc(j.flowMsg) + '</small>' : ''); } } catch (e) {} renderUp(); }
+$('tabs').addEventListener('click', function (e) { var m = e.target.getAttribute && e.target.getAttribute('data-m'); if (m && m !== mode) setMode(m); });
+$('acc').addEventListener('change', loadUp); $('fcode').addEventListener('change', loadUp);
+if (CONFIG.SERVER) fetch(CONFIG.SERVER).then(function (r) { return r.json(); }).then(function (j) { if (typeof j.allLeft === 'number') { allLeft = j.allLeft; if (mode === 'new') { var keep = sel && sel.id; renderNew(); if (keep) pick(keep); } } }).catch(function () {});
+
 /* ---- ส่งออเดอร์ ---- */
 function err(m) { $('err').textContent = m; $('err').hidden = !m; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
@@ -216,7 +234,7 @@ $('go').onclick = async function () {
   var r;
   try {
     var res = await fetch(CONFIG.SERVER, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, credentials:'omit', cache:'no-store', redirect:'follow',
-      body: JSON.stringify({ act:'order', pkg:sel.id, email:email, account: sel.acc ? acc : '', slip:slip }) });
+      body: JSON.stringify({ act:'order', pkg:sel.id, email:email, account: sel.acc ? acc : '', slip:slip, up: !!sel.up, flowCode: sel.up ? $('fcode').value.trim() : '' }) });
     r = await res.json();
   } catch (e) { r = { ok:false, error:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง' }; }
   $('go').disabled = false; $('goTxt').textContent = 'ยืนยันการสั่งซื้อ';
