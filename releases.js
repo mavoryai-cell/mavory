@@ -20,8 +20,8 @@ url: "https://drive.google.com/file/d/1zMPvzLd3w6MsGJRqCfpYEq9t05UW9SNi/view", m
 url: "https://drive.google.com/file/d/1z8FtLxNoh2nF2_nS-GdOomfPOHV9sKHs/view", manual: "https://www.youtube.com/watch?v=q_pI_QFB3Mo" }
 ],
 flow: {
-full: { version: "v2.9", url: "https://flow.google.com/shared/tool/4f4d3dc2-6e94-4f2b-9485-21647f76a3ab" },
-trial: { version: "รุ่น t7.6", url: "https://flow.google.com/shared/tool/d5d674a1-614e-4523-9a9f-9044039f559e" }
+full: { version: "v3.0", url: "https://flow.google.com/shared/tool/450097b4-66f8-4d29-a85f-a93c980195e3" },
+trial: { version: "รุ่น t7.7", url: "https://flow.google.com/shared/tool/b1553cad-2397-42b1-aee1-4c2a1fdbe80e" }
 },
 manuals: [
 { title: "ติดตั้งส่วนขยาย MAVORY บน Chrome (Windows)", note: "วิดีโอสอนติดตั้งและเริ่มใช้งานส่วนขยายบนคอมพิวเตอร์", url: "https://www.youtube.com/watch?v=q_pI_QFB3Mo" },
