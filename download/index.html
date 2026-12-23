@@ -18,7 +18,7 @@ p{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:15px}
 .btn{display:block;min-height:56px;padding:14px 18px;margin:0 0 10px;border-radius:14px;text-align:center;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg);background:var(--panel)}
 .btn.main{background:var(--accent);color:#1c1230;border-color:transparent;font-size:20px}
 .btn:hover{border-color:var(--accent)}.btn.main:hover{background:#e2cfff}
-.get{margin-top:24px}.note{margin:4px 0 0}
+.get{margin:0}.steps{list-style:none;padding:0;margin:24px 0 0;counter-reset:n}.steps li{counter-increment:n;margin:0 0 26px;padding:0}.steps h2{margin:0 0 6px;font-size:21px}.steps h2::before{content:counter(n) ". "}.note{margin:4px 0 0}
 ol,ul{margin:0;padding-left:24px}li{margin-bottom:10px;padding-left:4px}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}
 details{border:1px solid var(--line);border-radius:14px;margin:0 0 10px}summary{cursor:pointer;padding:14px 18px;font-weight:600;min-height:52px}summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -37,20 +37,22 @@ h3{font:600 18px Prompt,sans-serif;margin:28px 0 12px}.all{margin-top:18px}
 <div class="top"><div>
 <h1>โหลดไปใช้ฟรีได้เลย</h1>
 <p class="muted">แอปช่วยทำละครสั้นและคลิปขายของด้วย AI ใช้ฟรี ไม่หมดอายุ</p>
-<p><strong>ใช้ได้กับ Meta AI, Grok และ Google Flow</strong><br><span class="muted small">ตัวฟรีใช้ Meta AI กับ Grok ส่วน Google Flow ใช้ได้ในตัวเต็ม หรือ<a href="#flow">ลอง MAVORY Flow ฟรีบนเว็บ</a></span></p>
-<div class="get" id="get"><p>กำลังเตรียมลิงก์ดาวน์โหลด…</p></div>
-<p>โหลดแล้ว <a href="/mavory/signup/index.htm">สมัครบัญชีฟรี</a> เพื่อใช้เข้าสู่ระบบในแอป</p>
+<p><strong>ใช้ได้กับ Meta AI, Grok และ Google Flow</strong><br><span class="muted small">ตัวฟรีใช้ได้ทั้ง 3 ตัว โดย Google Flow ใช้ได้เฉพาะบนคอม ใช้โควตาหรือเครดิตจากบัญชีของคุณเอง</span></p>
+<ol class="steps">
+<li><h2>สมัครก่อนใช้งาน</h2><p class="muted small">สมัครฟรี ใช้บัญชีนี้เข้าสู่ระบบในแอป ถ้ามีบัญชีแล้วข้ามไปขั้นที่ 2 ได้เลย</p><a class="btn main" href="/mavory/signup/index.htm" target="_blank" rel="noopener">สมัครใช้งานฟรี</a></li>
+<li><h2>โหลดแอป</h2><div class="get" id="get"><p>กำลังเตรียมลิงก์ดาวน์โหลด…</p></div></li>
+</ol>
 <nav aria-label="ในหน้านี้"><a href="#install">วิธีติดตั้ง</a><a href="#genres">แนวเรื่อง</a><a href="#use">วิธีใช้งาน</a><a href="#free">ตัวฟรีได้อะไรบ้าง</a><a href="#full">สั่งซื้อตัวเต็ม</a></nav>
 </div><img class="shot" src="img/app.webp" width="768" height="1536" alt="หน้าจอจริงของแอป MAVORY ตัวฟรี มีแถบบอกโควตาที่เหลืออยู่ด้านบน"></div>
 
 <section id="install" class="text"><h2>วิธีติดตั้ง</h2>
-<details data-os="windows"><summary>Windows</summary><div><ol><li>กดโหลด แล้วเปิดไฟล์ติดตั้ง</li><li>ติดตั้งจนเสร็จ แล้วเปิด MAVORY</li><li>เข้าสู่ระบบด้วยบัญชีที่สมัคร</li><li>กดอัปเดตในแอปก่อนเริ่มใช้ ตัวฟรีเริ่มที่รุ่น 15.6.2</li></ol><a data-man="windows">ดูคลิปสอนติดตั้ง</a></div></details>
-<details data-os="macos"><summary>Mac</summary><div><ol><li>โหลดให้ตรงกับชิปของเครื่อง (M1 ขึ้นไป หรือ Intel)</li><li>แตกไฟล์ .zip แล้วลากแอปไปไว้ที่ Applications</li><li>เปิดแอป แล้วเข้าสู่ระบบด้วยบัญชีที่สมัคร</li><li>กดอัปเดตในแอปก่อนเริ่มใช้ ตัวฟรีเริ่มที่รุ่น 15.6.2</li></ol><a data-man="macos">ดูคลิปสอนติดตั้ง</a></div></details>
+<details data-os="windows"><summary>Windows</summary><div><ol><li>กดโหลด แล้วเปิดไฟล์ติดตั้ง</li><li>ติดตั้งจนเสร็จ แล้วเปิด MAVORY</li><li>เข้าสู่ระบบด้วยบัญชีที่สมัคร</li></ol><a data-man="windows">ดูคลิปสอนติดตั้ง</a></div></details>
+<details data-os="macos"><summary>Mac</summary><div><ol><li>โหลดให้ตรงกับชิปของเครื่อง (M1 ขึ้นไป หรือ Intel)</li><li>แตกไฟล์ .zip แล้วลากแอปไปไว้ที่ Applications</li><li>เปิดแอป แล้วเข้าสู่ระบบด้วยบัญชีที่สมัคร</li></ol><a data-man="macos">ดูคลิปสอนติดตั้ง</a></div></details>
 <details data-os="android"><summary>มือถือ Android</summary><div><ol><li>กดโหลด แล้วเปิดไฟล์ .apk</li><li>ถ้าเครื่องถาม ให้อนุญาตติดตั้งแอปจากแหล่งนี้ แล้วกดติดตั้ง</li><li>เปิดแอป แล้วเข้าสู่ระบบด้วยบัญชีที่สมัคร</li></ol><a data-man="android">ดูคลิปสอนติดตั้ง</a></div></details>
 <details data-os="extension"><summary>ส่วนขยาย Chrome (บนคอม)</summary><div><ol><li>กดโหลด แล้วแตกไฟล์ .zip</li><li>เปิด Chrome พิมพ์ chrome://extensions ในช่องที่อยู่</li><li>เปิด "โหมดนักพัฒนาซอฟต์แวร์" มุมขวาบน</li><li>กด "โหลดส่วนขยายที่คลายการแพคข้อมูลแล้ว" เลือกโฟลเดอร์ MAVORY_MataAI</li></ol><a data-man="extension">ดูคลิปสอนติดตั้ง</a></div></details>
 <h2>ต้องมีอะไรก่อน</h2>
 <p>บัญชี AI ของตัวเองอย่างน้อย 1 ตัว เพราะแอปใช้ AI ของคุณทำรูปและวิดีโอ จะทำได้มากแค่ไหนขึ้นกับโควตาหรือเครดิตของบัญชีนั้นด้วย</p>
-<ul><li>Meta AI (แพ็ก Meta One Core): ใช้ได้ทั้งตัวฟรีและตัวเต็ม</li><li>Grok: ใช้ได้ทั้งตัวฟรีและตัวเต็ม</li><li>Google Flow: ใช้ได้ในตัวเต็มบนคอม และใน MAVORY Flow</li></ul></section>
+<ul><li>Meta AI (แพ็ก Meta One Core): ใช้ได้ทั้งตัวฟรีและตัวเต็ม</li><li>Grok: ใช้ได้ทั้งตัวฟรีและตัวเต็ม</li><li>Google Flow: ใช้ได้ทั้งตัวฟรีและตัวเต็ม เฉพาะบนคอม ใช้เครดิต Flow ของคุณเอง</li></ul></section>
 
 <section id="genres"><h2>ทำแนวไหนได้บ้าง</h2>
 <p class="text">ในแอปมี 70 แนวเรื่อง ตัวฟรีเลือกได้ 10 แนวนี้</p>
@@ -99,7 +101,7 @@ h3{font:600 18px Prompt,sans-serif;margin:28px 0 12px}.all{margin-top:18px}
 <li><div><h3>5. ตัวละคร</h3><p>ตรวจชื่อและหน้าตาตัวละคร แล้วกด "วาดรูปตัวอย่างที่ยังไม่มี" รูปนี้ช่วยให้หน้าตัวละครเหมือนเดิมทุกซีน</p></div><img src="img/chars.webp" width="768" height="960" loading="lazy" alt="หน้าจอแอป MAVORY หน้าตัวละคร"></li>
 <li><div><h3>6. ฉาก</h3><p>ตรวจสถานที่ในเรื่อง แล้วกดวาดรูปฉากแบบเดียวกัน หรือเพิ่มฉากจากรูปของคุณเอง</p></div><img src="img/scenes.webp" width="768" height="960" loading="lazy" alt="หน้าจอแอป MAVORY หน้าฉาก"></li>
 <li><div><h3>7. สตอรี่บอร์ด</h3><p>กดให้ AI แตกเรื่องเป็นคลิป แล้วอ่านบทพูดของแต่ละคลิป แก้ได้ก่อนทำวิดีโอ</p></div><img src="img/board.webp" width="768" height="960" loading="lazy" alt="หน้าจอแอป MAVORY หน้าสตอรี่บอร์ด"></li>
-<li><div><h3>8. วิดีโอแต่ละซีน</h3><p>เลือก AI ที่จะใช้ทำวิดีโอ แล้วกดสร้าง ตัวฟรีใช้ Meta AI หรือ Grok ตัวเต็มใช้ Google Flow ได้ด้วย ซีนไหนไม่ถูกใจ สั่งทำใหม่เฉพาะซีนนั้นได้</p></div><img src="img/video.webp" width="768" height="960" loading="lazy" alt="หน้าจอแอป MAVORY หน้าวิดีโอแต่ละซีน"></li>
+<li><div><h3>8. วิดีโอแต่ละซีน</h3><p>เลือก AI ที่จะใช้ทำวิดีโอ แล้วกดสร้าง เลือกได้ทั้ง Meta AI, Grok และ Google Flow (Flow ใช้ได้บนคอม) ซีนไหนไม่ถูกใจ สั่งทำใหม่เฉพาะซีนนั้นได้</p></div><img src="img/video.webp" width="768" height="960" loading="lazy" alt="หน้าจอแอป MAVORY หน้าวิดีโอแต่ละซีน"></li>
 <li><div><h3>9. ตัดต่อรวมคลิป</h3><p>ได้วิดีโอครบแล้ว กด "รวมเป็นวิดีโอเดียว" ตั้งเพลงและท่าเปลี่ยนฉากได้ตรงนี้</p></div><img src="img/edit.webp" width="768" height="801" loading="lazy" alt="หน้าจอแอป MAVORY หน้าตัดต่อรวมคลิป"></li>
 <li><div><h3>10. ปก แคปชัน และโพสต์</h3><p>ทำปก ให้ AI เขียนแคปชัน แล้วเอาคลิปไปโพสต์เองได้เลย</p></div><img src="img/publish.webp" width="768" height="960" loading="lazy" alt="หน้าจอแอป MAVORY หน้าปก แคปชัน และโพสต์"></li>
 </ol>
@@ -113,10 +115,10 @@ h3{font:600 18px Prompt,sans-serif;margin:28px 0 12px}.all{margin-top:18px}
 <li>ได้โควตาใหม่ทุกวันจันทร์</li>
 <li>วิดีโอมีลายน้ำเล็กๆ</li>
 </ul>
-<div id="flow" hidden><p>ใช้ Google Flow อยู่? ลอง MAVORY Flow บนเว็บได้ ไม่ต้องโหลด ทำได้สูงสุด 4 ช็อตต่อโปรเจกต์</p><a class="btn" id="flowa">ลอง MAVORY Flow ฟรี</a></div></section>
+<div id="flow" hidden><p>อยากใช้บนเว็บ ไม่ต้องโหลดแอป ลอง MAVORY Flow ได้ ทำได้สูงสุด 4 ช็อตต่อโปรเจกต์</p><a class="btn" id="flowa">ลอง MAVORY Flow ฟรี</a></div></section>
 
 <section id="full" class="full"><h2>ใช้ฟรีแล้วชอบ อยากทำได้มากกว่านี้</h2>
-<p>ตัวเต็มไม่จำกัดจำนวนเรื่องต่ออาทิตย์ ไม่มีลายน้ำ เลือกแนวเรื่องและสไตล์ได้ครบ และใช้ Google Flow ได้</p>
+<p>ตัวเต็มไม่จำกัดจำนวนเรื่องต่ออาทิตย์ ไม่มีลายน้ำ และเลือกแนวเรื่องกับสไตล์ได้ครบทุกแบบ</p>
 <a class="btn" href="/mavory/order/">ดูราคาและสั่งซื้อตัวเต็ม</a></section>
 
 <footer class="small muted">ติดตรงไหน <a href="https://m.me/MavoryAi">ทักแชตเพจ Mavory.Ai</a> · <a href="/mavory/">หน้าหลัก MAVORY</a></footer>
