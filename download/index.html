@@ -29,6 +29,9 @@ nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px}nav a{padding:6px 0
 section{scroll-margin-top:16px}
 .full{border:1px solid var(--accent);border-radius:16px;padding:20px;margin-top:44px}.full h2{margin-top:0}.full .btn{margin:16px 0 0;border-color:var(--accent)}
 @media(min-width:900px){main{max-width:960px}.top{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:start}.top .shot{margin-top:32px}.guide li{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:center}.guide img{margin:0}.text{max-width:620px}}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:12px}.tile{aspect-ratio:3/4;display:grid;place-content:center;text-align:center;padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:15px}figcaption{font-size:15px;line-height:1.5;margin-top:6px}
+h3{font:600 18px Prompt,sans-serif;margin:28px 0 12px}.all{margin-top:18px}
+@media(min-width:900px){.cards{grid-template-columns:repeat(5,1fr);gap:18px}.cards.four{grid-template-columns:repeat(4,1fr);max-width:760px}}
 </style></head><body><main>
 <a class="brand" href="/mavory/">MAVORY</a>
 <div class="top"><div>
@@ -37,7 +40,7 @@ section{scroll-margin-top:16px}
 <p><strong>ใช้ได้กับ Meta AI, Grok และ Google Flow</strong><br><span class="muted small">ตัวฟรีใช้ Meta AI กับ Grok ส่วน Google Flow ใช้ได้ในตัวเต็ม หรือ<a href="#flow">ลอง MAVORY Flow ฟรีบนเว็บ</a></span></p>
 <div class="get" id="get"><p>กำลังเตรียมลิงก์ดาวน์โหลด…</p></div>
 <p>โหลดแล้ว <a href="/mavory/signup/index.htm">สมัครบัญชีฟรี</a> เพื่อใช้เข้าสู่ระบบในแอป</p>
-<nav aria-label="ในหน้านี้"><a href="#install">วิธีติดตั้ง</a><a href="#use">วิธีใช้งาน</a><a href="#free">ตัวฟรีได้อะไรบ้าง</a><a href="#full">สั่งซื้อตัวเต็ม</a></nav>
+<nav aria-label="ในหน้านี้"><a href="#install">วิธีติดตั้ง</a><a href="#genres">แนวเรื่อง</a><a href="#use">วิธีใช้งาน</a><a href="#free">ตัวฟรีได้อะไรบ้าง</a><a href="#full">สั่งซื้อตัวเต็ม</a></nav>
 </div><img class="shot" src="img/app.webp" width="768" height="1536" alt="หน้าจอจริงของแอป MAVORY ตัวฟรี มีแถบบอกโควตาที่เหลืออยู่ด้านบน"></div>
 
 <section id="install" class="text"><h2>วิธีติดตั้ง</h2>
@@ -48,6 +51,43 @@ section{scroll-margin-top:16px}
 <h2>ต้องมีอะไรก่อน</h2>
 <p>บัญชี AI ของตัวเองอย่างน้อย 1 ตัว เพราะแอปใช้ AI ของคุณทำรูปและวิดีโอ จะทำได้มากแค่ไหนขึ้นกับโควตาหรือเครดิตของบัญชีนั้นด้วย</p>
 <ul><li>Meta AI (แพ็ก Meta One Core): ใช้ได้ทั้งตัวฟรีและตัวเต็ม</li><li>Grok: ใช้ได้ทั้งตัวฟรีและตัวเต็ม</li><li>Google Flow: ใช้ได้ในตัวเต็มบนคอม และใน MAVORY Flow</li></ul></section>
+
+<section id="genres"><h2>ทำแนวไหนได้บ้าง</h2>
+<p class="text">ในแอปมี 70 แนวเรื่อง ตัวฟรีเลือกได้ 10 แนวนี้</p>
+<div class="cards">
+<figure><img src="img/g/7.webp" width="330" height="440" loading="lazy" alt=""><figcaption>โรแมนติกดราม่า</figcaption></figure>
+<figure><img src="img/g/24.webp" width="330" height="440" loading="lazy" alt=""><figcaption>ท่านประธาน มหาเศรษฐี</figcaption></figure>
+<figure><img src="img/g/23.webp" width="330" height="440" loading="lazy" alt=""><figcaption>ย้อนเวลา ล้างแค้น</figcaption></figure>
+<figure><img src="img/g/65.webp" width="330" height="440" loading="lazy" alt=""><figcaption>เมียหลวง เมียน้อย</figcaption></figure>
+<figure><img src="img/g/64.webp" width="330" height="440" loading="lazy" alt=""><figcaption>ตบหน้าคนดูถูก จากจนสู่รวย</figcaption></figure>
+<figure><img src="img/g/9.webp" width="330" height="440" loading="lazy" alt=""><figcaption>สยองขวัญไทย</figcaption></figure>
+<figure><img src="img/g/8.webp" width="330" height="440" loading="lazy" alt=""><figcaption>คอมเมดี้วายป่วง</figcaption></figure>
+<figure><img src="img/g/26.webp" width="330" height="440" loading="lazy" alt=""><figcaption>ครอบครัวอบอุ่น</figcaption></figure>
+<figure><img src="img/g/12.webp" width="330" height="440" loading="lazy" alt=""><figcaption>โรงเรียน มหาลัย</figcaption></figure>
+<figure><div class="tile">เข้าใจผิดหนึ่งเรื่อง ความจริงเฉลย จบด้วยข้อคิด</div><figcaption>ละครคุณธรรม</figcaption></figure>
+</div>
+<details class="all text"><summary>ดูอีก 60 แนวในตัวเต็ม</summary><div><ul>
+<li><strong>แฟนตาซี</strong>: แฟนตาซีเทพเซียน, มู่หลิน กำลังภายใน, ทะลุมิติ เกิดใหม่ต่างโลก, แฟนตาซีตะวันตก, ซูเปอร์ฮีโร่, ฮันเตอร์ ดันเจี้ยน, โรงเรียนเวทมนตร์, ระบบเกม เลเวลอัป</li>
+<li><strong>ย้อนยุค</strong>: ลึกลับวังหลัง, ย้อนยุคจีนโบราณ, ย้อนยุคไทยโบราณ, หมอยา ปรุงยา, สงคราม, ยุคอยุธยา, ยุครัตนโกสินทร์, ย้อนยุค 80-90, ย้อนยุค 2000</li>
+<li><strong>ลึกลับ ระทึก</strong>: สืบสวนสอบสวน, มาเฟีย อาชญากรรม, ระทึกขวัญ, ลึกลับเหนือธรรมชาติ, แอ็คชั่น, เอาตัวรอด, วิชวลเอฟเฟกต์ (VFX), แอ็คชั่นโรงเรียน</li>
+<li><strong>ไซไฟ</strong>: ไซไฟล้ำยุค, ไซไฟอวกาศ, ไซเบอร์พังก์, วันสิ้นโลก เอาชีวิตรอด</li>
+<li><strong>ชีวิต</strong>: ออฟฟิศ ทำงาน, ชีวิตจริง สะท้อนสังคม, กีฬา ดนตรี ไล่ตามฝัน, มิตรภาพ, กีฬา, ดนตรี, อาหาร ทำอาหาร, ท่องเที่ยว, ผจญภัย, ข่าว / รายการข่าว, สารคดี, เรื่องเล่า, กรรมตามสนอง ละครสอนใจ, ทริค / ความรู้</li>
+<li><strong>ผี สยองขวัญ</strong>: ผี วิญญาณ, สยองขวัญจิตวิทยา, ตำนานพื้นบ้านไทย, ซอมบี้</li>
+<li><strong>ตลก ครอบครัว</strong>: ตลกโรแมนติก, สัตว์เลี้ยงแสนรู้, อบอุ่นหัวใจ, ละครสัตว์ ผลไม้ น้ำเน่า, ล้อรายการเรียลลิตี้</li>
+<li><strong>รัก ดราม่า</strong>: บอยเลิฟ (BL), ดราม่า, ยูริ (GL), โรแมนซ์มืด ผู้ทรงอำนาจ, โรแมนซ์แฟนตาซี, ความลับในครอบครัว</li>
+<li><strong>อื่นๆ</strong>: สุ่มผสม 2 แนว, คอนเทนต์สั้น</li>
+</ul></div></details>
+<h3>สไตล์ภาพที่ตัวฟรีเลือกได้ 8 แบบ</h3>
+<div class="cards four">
+<figure><img src="img/s/1.webp" width="330" height="440" loading="lazy" alt=""><figcaption>สมจริงภาพยนตร์</figcaption></figure>
+<figure><img src="img/s/46.webp" width="330" height="440" loading="lazy" alt=""><figcaption>เว็บตูนคนแสดง (Live Action)</figcaption></figure>
+<figure><img src="img/s/47.webp" width="330" height="440" loading="lazy" alt=""><figcaption>ละครไทยร่วมสมัยแสงธรรมชาติ</figcaption></figure>
+<figure><img src="img/s/8.webp" width="330" height="440" loading="lazy" alt=""><figcaption>ดราม่าเกาหลีสมัยใหม่</figcaption></figure>
+<figure><img src="img/s/27.webp" width="330" height="440" loading="lazy" alt=""><figcaption>สมจริง (Realistic)</figcaption></figure>
+<figure><img src="img/s/6.webp" width="330" height="440" loading="lazy" alt=""><figcaption>อนิเมะ 2D</figcaption></figure>
+<figure><img src="img/s/39.webp" width="330" height="440" loading="lazy" alt=""><figcaption>มังฮวาเกาหลีพรีเมียม</figcaption></figure>
+<figure><img src="img/s/7.webp" width="330" height="440" loading="lazy" alt=""><figcaption>3D แอนิเมชันน่ารัก</figcaption></figure>
+</div></section>
 
 <section id="use"><h2>ทำละครเรื่องแรก ทีละหน้า</h2>
 <p class="text muted">แอปพาไปทีละหน้า ทำหน้านี้เสร็จแล้วกด "ถัดไป" มุมขวาล่าง ภาพด้านล่างเป็นหน้าจอจริงของแอปกับเรื่องตัวอย่าง</p>
