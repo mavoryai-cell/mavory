@@ -4,16 +4,16 @@ url : ลิงก์ดาวน์โหลดจาก Google Drive (ว่�
 label : ข้อความบนปุ่มหลัก (เว้นได้) alt : ปุ่มดาวน์โหลดที่สอง { url, label } (เว้นได้)
 manual : ลิงก์วิดีโอสอนของอุปกรณ์นั้น (ว่างไว้ = ปุ่มขึ้นว่า "ยังไม่มีคู่มือ") */
 window.MAVORY_RELEASE = {
-version: "15.8.3",
+version: "15.9.5",
 date: "",
 notes: [],
 downloads: [
-{ id: "windows", name: "Windows", kind: "โปรแกรมสำหรับคอมพิวเตอร์", desc: "เลือกแบบติดตั้ง (แนะนำ) หรือแบบพกพาไม่ต้องติดตั้ง", ver: "v15.6.4",
-url: "https://drive.google.com/file/d/1-gS9DSPBMTTXMf4j4L863lRlJgo0xBgh/view", label: "ดาวน์โหลดแบบติดตั้ง (แนะนำ)",
-alt: { url: "https://drive.google.com/file/d/1A4JRQLxxKC0Eu55ZlYOfy-Fd-n7EE_E8/view", label: "ดาวน์โหลดแบบพกพา (Portable)" }, manual: "https://youtu.be/Iyg3WrSMhKA" },
-{ id: "macos", name: "macOS", kind: "โปรแกรมสำหรับ Mac", desc: "ติดตั้งบนเครื่อง Mac (MacBook, iMac, Mac mini) — ไฟล์ .zip แตกไฟล์แล้วลากแอปไปไว้ที่ Applications", ver: "v15.6.4",
-url: "https://drive.google.com/file/d/1AH-KeYYPJstALsdxD2ei_fTK8Hgo7BVe/view", label: "ดาวน์โหลด Mac ชิป M1 ขึ้นไป",
-alt: { url: "https://drive.google.com/file/d/1chskMy1mep0IunxIdjendtxtRiFATIqJ/view", label: "ดาวน์โหลด Mac ชิป Intel" }, manual: "https://youtu.be/Iyg3WrSMhKA" },
+{ id: "windows", name: "Windows", kind: "โปรแกรมสำหรับคอมพิวเตอร์", desc: "เลือกแบบติดตั้ง (แนะนำ) หรือแบบพกพาไม่ต้องติดตั้ง", ver: "v15.9.5",
+url: "https://drive.google.com/file/d/1ffzTT89cAIWaYVqjLajsSQyE8Utslg_u/view", label: "ดาวน์โหลดแบบติดตั้ง (แนะนำ)",
+alt: { url: "https://drive.google.com/file/d/1o7_WhSL920f80lE1wEKh_cg7A7chX6aU/view", label: "ดาวน์โหลดแบบพกพา (Portable)" }, manual: "https://youtu.be/Iyg3WrSMhKA" },
+{ id: "macos", name: "macOS", kind: "โปรแกรมสำหรับ Mac", desc: "ติดตั้งบนเครื่อง Mac (MacBook, iMac, Mac mini) — ไฟล์ .zip แตกไฟล์แล้วลากแอปไปไว้ที่ Applications", ver: "v15.9.5",
+url: "https://drive.google.com/file/d/1xXBjc0rreu-KgWPfVE35lgk2cvjcakdU/view", label: "ดาวน์โหลด Mac ชิป M1 ขึ้นไป",
+alt: { url: "https://drive.google.com/file/d/1J475ofzE2b9lx81U9SixCyOJTSKTHLxP/view", label: "ดาวน์โหลด Mac ชิป Intel" }, manual: "https://youtu.be/Iyg3WrSMhKA" },
 { id: "android", name: "Android", kind: "แอปสำหรับมือถือ", desc: "ติดตั้งบนมือถือและแท็บเล็ต Android", ver: "v15.8.3",
 url: "https://drive.google.com/file/d/1KorwZZmxa9vzP3WAfOxiDkuZP4GIcUty/view", manual: "https://www.youtube.com/watch?v=zel6ZeDYyNI" },
 { id: "extension", name: "ส่วนขยาย Chrome", kind: "Extension สำหรับ Google Chrome", desc: "ใช้งานผ่านเบราว์เซอร์ Google Chrome บนคอมพิวเตอร์", ver: "v15.8.3",
