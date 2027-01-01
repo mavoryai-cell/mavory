@@ -139,6 +139,9 @@ h3{font:600 18px Prompt,sans-serif;margin:28px 0 12px}.all{margin-top:18px}
 </ul>
 <div id="flow" hidden><p>อยากใช้บนเว็บ ไม่ต้องโหลดแอป ลอง MAVORY Flow ได้ ทำได้สูงสุด 4 ช็อตต่อโปรเจกต์</p><a class="btn" id="flowa">ลอง MAVORY Flow ฟรี</a></div></section>
 
+<a id="nySale" href="/mavory/order/" hidden style="box-sizing:border-box;width:100%;max-width:720px;margin:20px auto;padding:18px 20px;border-radius:18px;background:#ffc93c;color:#1d1145;text-align:center;text-decoration:none;font-family:Prompt,sans-serif;line-height:1.5"><b style="display:block;font-size:20px">🎉 โปรปีใหม่ รวมครบทุกแอป</b><span style="display:block;font-size:34px;font-weight:700;line-height:1.3"><s style="font-size:20px;font-weight:500">1,147</s> 499 บาท</span><span style="display:block;font-size:15px">คลิปขายสินค้า + ละครสั้น + MAVORY Flow · จ่ายครั้งเดียว</span><span style="display:block;font-size:15px">ถึง 7 ม.ค. 2570 · เหลือ <b id="nyLeft"></b> สิทธิ์ · กดเพื่อสั่งซื้อ</span></a>
+<script>/* ขึ้นเฉพาะตอนที่ระบบสั่งซื้อขาย 499 จริงและยังมีสิทธิ์ */
+fetch('https://script.google.com/macros/s/AKfycby8DukKajrDIDDAhjxI41pjvoD50yJamnVX5MgMsk6a9Zo0inskodoldQ8mZMYDYhkU/exec',{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){var a=(j.packages||[]).filter(function(x){return x.id==='ALL'})[0];if(a&&a.price===499&&j.allLeft>0){document.getElementById('nyLeft').textContent=j.allLeft;var e=document.getElementById('nySale');e.hidden=false;e.style.display='block'}}).catch(function(){});</script>
 <section id="full" class="full"><h2>ใช้ฟรีแล้วชอบ อยากทำได้มากกว่านี้</h2>
 <p>ตัวเต็มไม่จำกัดจำนวนเรื่องต่ออาทิตย์ ไม่มีลายน้ำ และเลือกแนวเรื่องกับสไตล์ได้ครบทุกแบบ</p>
 <a class="btn" href="/mavory/order/">ดูราคาและสั่งซื้อตัวเต็ม</a></section>
