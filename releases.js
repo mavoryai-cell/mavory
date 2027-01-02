@@ -4,7 +4,7 @@ url : ลิงก์ดาวน์โหลดจาก Google Drive (ว่�
 label : ข้อความบนปุ่มหลัก (เว้นได้) alt : ปุ่มดาวน์โหลดที่สอง { url, label } (เว้นได้)
 manual : ลิงก์วิดีโอสอนของอุปกรณ์นั้น (ว่างไว้ = ปุ่มขึ้นว่า "ยังไม่มีคู่มือ") */
 window.MAVORY_RELEASE = {
-version: "16.2.5",
+version: "16.2.8",
 date: "",
 notes: [],
 downloads: [
@@ -14,10 +14,10 @@ alt: { url: "https://drive.google.com/file/d/12v64t9yqlEKaRBGBLHhsVeR1nTAuYoBc/v
 { id: "macos", name: "macOS", kind: "โปรแกรมสำหรับ Mac", desc: "ติดตั้งบนเครื่อง Mac (MacBook, iMac, Mac mini) — ไฟล์ .zip แตกไฟล์แล้วลากแอปไปไว้ที่ Applications", ver: "v16.2.5",
 url: "https://drive.google.com/file/d/1XyBK4iMV0KDn3ziGD30oWZ227-Enuri2/view", label: "ดาวน์โหลด Mac ชิป M1 ขึ้นไป",
 alt: { url: "https://drive.google.com/file/d/1GxpO688Ln0EcI56JGFcOvrVCC7t8d2Za/view", label: "ดาวน์โหลด Mac ชิป Intel" }, manual: "https://youtu.be/Iyg3WrSMhKA" },
-{ id: "android", name: "Android", kind: "แอปสำหรับมือถือ", desc: "ติดตั้งบนมือถือและแท็บเล็ต Android", ver: "v16.2.5",
-url: "https://drive.google.com/file/d/1bM8CybqVkL9Lnm9m5fTeLfcT4WBr2Yc6/view", manual: "https://www.youtube.com/watch?v=zel6ZeDYyNI" },
-{ id: "extension", name: "ส่วนขยาย Chrome", kind: "Extension สำหรับ Google Chrome", desc: "ใช้งานผ่านเบราว์เซอร์ Google Chrome บนคอมพิวเตอร์", ver: "v16.2.5",
-url: "https://drive.google.com/file/d/1Mn3O6wT3IZoidLzNZDhJfv_QtdG8ZjSt/view", manual: "https://www.youtube.com/watch?v=q_pI_QFB3Mo" }
+{ id: "android", name: "Android", kind: "แอปสำหรับมือถือ", desc: "ติดตั้งบนมือถือและแท็บเล็ต Android", ver: "v16.2.8",
+url: "https://drive.google.com/file/d/1Z5y87xEBjhsmFDdMxnXGtndqFVV-hJ7E/view", manual: "https://www.youtube.com/watch?v=zel6ZeDYyNI" },
+{ id: "extension", name: "ส่วนขยาย Chrome", kind: "Extension สำหรับ Google Chrome", desc: "ใช้งานผ่านเบราว์เซอร์ Google Chrome บนคอมพิวเตอร์", ver: "v16.2.8",
+url: "https://drive.google.com/file/d/1vgjPQ_mtlIAL8lCZoG0L00Kt4-Hzl98O/view", manual: "https://www.youtube.com/watch?v=q_pI_QFB3Mo" }
 ],
 flow: {
 full: { version: "v3.1", url: "https://flow.google.com/shared/tool/865f8eb5-665f-447a-b786-7dc2b75ec7cd" },
